@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>胡志明市 6 天美食・咖啡・按摩互動地圖 (12/3–12/8)</title>
-  <meta name="description" content="44 個胡志明市與西寧黑婆山精選美食、精品咖啡、頂級按摩與順遊據點 Google Maps 互動地圖，含每日順路動線與一鍵導航。" />
+  <meta name="description" content="46 個胡志明市與西寧黑婆山精選美食、咖啡、潮牌選物與按摩 Google Maps 互動地圖，含每日順路動線與一鍵導航。" />
   <meta property="og:title" content="胡志明市 6 天美食・咖啡・按摩互動地圖 (12/3–12/8)" />
-  <meta property="og:description" content="44 個胡志明市與西寧精選美食、咖啡、按摩與順遊據點，套用 Google Maps 原生繁中底圖，支援分天檢視動線與街景預覽。" />
+  <meta property="og:description" content="46 個胡志明市與西寧精選美食、咖啡、潮牌與按摩據點，套用 Google Maps 原生繁中底圖，支援分天檢視動線與街景預覽。" />
   <meta property="og:type" content="website" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
@@ -228,10 +228,10 @@
 
   <script>
     const DAY_META = [
-      { id: 0, label: '全部 6 天', short: '全部', theme: '44 個精選據點（市區 40 站＋D3 古芝地道＋D4 西寧黑婆山＆高台教，點各天看每日動線）' },
+      { id: 0, label: '全部 6 天', short: '全部', theme: '46 個精選據點（市區 42 站＋D3 古芝地道＋D4 西寧黑婆山＆高台教，點各天看每日動線）' },
       { id: 1, label: 'Day 1 (12/3 四)', short: 'D1 抵達×日本街', theme: '10:25 抵胡志明 → 錦麗河粉 → 換匯＆咖啡老宅 → 中央郵局 → Bếp Mẹ Ỉn 晚餐 → Noir 黑暗按摩 → 日本街夜遊小酌' },
       { id: 2, label: 'Day 2 (12/4 五)', short: 'D2 第三郡×海鮮街', theme: '88年炭火咖啡＆石鍋河粉 → Every Half → IG 4.9★ Đào Liễu → 粉紅教堂 → Miu Miu 按摩 → 第四郡炒螺' },
-      { id: 3, label: 'Day 3 (12/5 六)', short: 'D3 古芝地道×草田', theme: '上午古芝地道半日遊（07:30–13:30）→ 下午回草田：Madame Lam 晚午餐 → STRESSMAMA → 咖啡＆花園 Spa → Pizza 4P\'s' },
+      { id: 3, label: 'Day 3 (12/5 六)', short: 'D3 古芝×潮牌爆逛', theme: '上午古芝地道（07:30–13:30）→ 下午第一／三郡潮牌掃街：COMPOUND → 42號老宅 → Rue Miche 雙店 → Vincom 潮牌市集 → STRESSMAMA → 4P\'s 海巴中店' },
       { id: 4, label: 'Day 4 (12/6 日)', short: 'D4 黑婆山×高台教', theme: '西寧一日包車/跟團：12:00 高台教總教廷午間大典 → 西寧嫩牛肉 → 黑婆山 986m 纜車 → 返市區吃米其林一星 Anan' },
       { id: 5, label: 'Day 5 (12/7 一)', short: 'D5 堤岸×採買宵夜', theme: '東源雞飯＆天后宮 → 雞絲油飯＆蛋咖啡＆Marou → Hum Spa → 順路買 Huynh Hoa 法包 → 炒螺＆超市＆碎米飯' },
       { id: 6, label: 'Day 6 (12/8 二)', short: 'D6 鐵板牛×洗頭返台', theme: '越式鐵板牛 Bò Né → 最後一杯蛋咖啡 → Mộc Kim 越式洗頭頭療 → 外帶法國麵包 → 13:45 出發機場（16:45 VN570）' }
@@ -427,7 +427,7 @@
         url: gmap('Oc Oanh 534 Vinh Khanh District 4 Ho Chi Minh City')
       },
 
-      // Day 3 (12/5 Sat) - Cu Chi Tunnels Morning + Afternoon Return to Thao Dien (District 2)
+      // Day 3 (12/5 Sat) - Cu Chi Tunnels Morning + Q1/Q3 Streetwear Shopping + Pizza 4P's Hai Ba Trung
       {
         id: 'd3-1', day: 3, order: 1, cat: 'sight', district: '古芝縣 Củ Chi',
         name: '古芝地道（Địa đạo Củ Chi・Bến Đình 區）',
@@ -435,56 +435,72 @@
         time: '07:30 出發・上午半日遊（約 13:30 返市區）',
         hours: '07:00–17:00｜車程約 1.5 小時｜4.5★',
         booking: true,
-        note: '可訂 Klook／GetYourGuide 上午半日小團或包車（07:30–08:00 出發，12:00 返程約 13:30 抵市區）！參觀越戰 200+ 公里地下坑道、竹刺陷阱、鑽體驗地道、吃戰時蒸木薯配花生鹽（可自費 AK-47 實彈射擊）。建議穿深色耐髒輕便服＋布鞋＋防蚊液（想避開人潮也可選再往北 20 分鐘的 Bến Dược 區）。',
+        note: '可訂 Klook／GetYourGuide 上午半日小團或包車（07:30–08:00 出發，12:00 返程約 13:30 抵第一郡市區）！參觀越戰地下坑道、竹刺陷阱、鑽體驗地道、吃戰時蒸木薯配花生鹽（可自費實彈射擊）。建議穿深色耐髒輕便服＋布鞋＋防蚊液。',
         url: gmap('Cu Chi Tunnels Ben Dinh Ho Chi Minh City Vietnam')
       },
       {
-        id: 'd3-2', day: 3, order: 2, cat: 'food', district: '第二郡 Thảo Điền',
-        name: 'Madame Lam（現代越法料理）',
-        lat: 10.8038, lng: 106.7347,
-        time: '14:00 回市區晚午餐',
-        hours: '07:00–22:00（全天供餐）｜4.8★ 米其林入選',
-        booking: true,
-        note: '古芝回來剛好銜接！全天供餐免擔心過了午休時段，連續 4 年米其林入選的印度支那庭園老宅，吹冷氣吃精緻越南南北料理超舒爽。',
-        url: gmap('Madame Lam 10 Tran Ngoc Dien Thao Dien Ho Chi Minh City')
+        id: 'd3-2', day: 3, order: 2, cat: 'sight', district: '第一郡 Q1',
+        name: 'COMPOUND GARMENT（越南前衛潮牌選物）',
+        lat: 10.7692, lng: 106.7015,
+        time: '13:45 潮牌掃街第一站',
+        hours: '10:00–21:00｜4.5★（430+評）',
+        note: '✨ 口袋名單！從第一郡南端開逛最順，集結 Alcyus、AGOB 等前衛越南本土設計師品牌，中性剪裁、降落傘褲、丹寧工裝與飾品超好挖寶（對面巷口可順便吃碗河粉或點心墊胃）。',
+        url: 'https://maps.app.goo.gl/u9VEFxNFnribyed28?g_st=ac'
       },
       {
-        id: 'd3-3', day: 3, order: 3, cat: 'sight', district: '第二郡 Thảo Điền',
-        name: 'STRESSMAMA 旗艦店（& MAMA BARBAR 咖啡）',
-        lat: 10.8058, lng: 106.7366,
-        time: '15:15 美術館級潮牌＆庭院咖啡',
-        hours: '09:00–21:45｜4.9★（260+評）',
-        note: '✨ IG 推薦！2026 草田新開幕獨棟老宅別墅旗艦店（39B Nguyễn Duy Hiệu），一樓大庭院結合 MAMA BARBAR 咖啡酒吧、二樓像藝廊展覽館，從 Madame Lam 走 4 分鐘就到！',
-        url: gmap('STRESSMAMA 39B Nguyen Duy Hieu Thao Dien Ho Chi Minh City')
+        id: 'd3-3', day: 3, order: 3, cat: 'sight', district: '第一郡 Q1',
+        name: '42 Tôn Thất Thiệp 潮流老宅公寓',
+        lat: 10.7737, lng: 106.7023,
+        time: '14:45 設計師＆古著老宅',
+        hours: '10:00–21:00（依各店）',
+        note: '從 COMPOUND 往北步行 6 分鐘！內行人必逛的「服飾版咖啡公寓」，老建築裡藏滿獨立越南設計服飾、美式古著與個性配件小店。',
+        url: gmap('42 Ton That Thiep District 1 Ho Chi Minh City')
       },
       {
-        id: 'd3-4', day: 3, order: 4, cat: 'cafe', district: '第二郡 Thảo Điền',
-        name: 'Every Half Roastery（草田旗艦工坊）',
-        lat: 10.8035, lng: 106.7330,
-        time: '16:00 午後精品咖啡（選訪）',
-        hours: '07:00–21:30｜4.7★',
-        note: '離 STRESSMAMA 與 Spa 都只需走 4 分鐘！一樓大片玻璃烘豆工坊，想試少見的 Fine Robusta／Liberica 手沖就來喝一杯，累了也可直接去 Spa 放鬆。',
-        url: gmap('Every Half Roastery Thao Dien 01 Duong So 10 Thao Dien Ho Chi Minh City')
+        id: 'd3-4', day: 3, order: 4, cat: 'sight', district: '第一郡 Q1',
+        name: 'Rue Miche L\'édition（Union Square B3）',
+        lat: 10.7765, lng: 106.7016,
+        time: '15:45 東南亞最大越牌旗艦選物',
+        hours: '10:00–21:00｜4.9★（830+評）',
+        note: '✨ 口袋名單！步行 4 分鐘直達 Union Square 地下 3 樓，4,700+ 平方米美術館級空間集結 35+ 越南本土品牌（Lider、Bunny Hill Concept 等），且跟 Phùng Khắc Khoan 創始店品牌完全不重複！',
+        url: 'https://maps.app.goo.gl/98u5zbrvzwTif3JV9?g_st=ac'
       },
       {
-        id: 'd3-5', day: 3, order: 5, cat: 'spa', district: '第二郡 Thảo Điền',
-        name: 'Mộc Hương Wellness Thảo Điền',
-        lat: 10.8045, lng: 106.7355,
-        time: '17:00 花園別墅 Spa 洗塵紓壓',
-        hours: '09:00–22:00｜4.6★（1,200+評）',
-        booking: true,
-        note: '早上鑽古芝地道流汗後最棒的獎賞！草田綠意庭園獨棟別墅 Spa，草藥熱敷＋芳療全身按摩直接把上午疲勞一次清零。',
-        url: gmap('Moc Huong Wellness Thao Dien 61 Xuan Thuy Ho Chi Minh City')
+        id: 'd3-5', day: 3, order: 5, cat: 'sight', district: '第一郡 Q1',
+        name: 'The New Playground（Vincom Center B1・HADES）',
+        lat: 10.7778, lng: 106.7023,
+        time: '16:50 地下潮牌市集＆HADES',
+        hours: '09:30–22:00（週六）｜4.5★',
+        note: '從 Union Square 過馬路走 2 分鐘吹冷氣逛！胡志明最紅 Z 世代地下潮牌大本營，一次逛齊 HADES、Push Push、DirtyCoins 等越南街頭大牌（斜對面 26 Lý Tự Trọng 地下也有創始區）。',
+        url: gmap('Vincom Center Dong Khoi 72 Le Thanh Ton District 1 Ho Chi Minh City')
       },
       {
-        id: 'd3-6', day: 3, order: 6, cat: 'food', district: '第二郡 Thảo Điền',
-        name: 'Pizza 4P\'s（Trần Ngọc Diện 店）',
-        lat: 10.8044, lng: 106.7368,
+        id: 'd3-6', day: 3, order: 6, cat: 'sight', district: '第一郡 Q1',
+        name: 'Rue Miche Boutique（Phùng Khắc Khoan 店）',
+        lat: 10.7842, lng: 106.6976,
+        time: '17:45 創始街頭潮牌選物店',
+        hours: '10:00–21:30｜4.9★（1,300+評）',
+        note: '✨ 口袋名單！從 Vincom 搭 Grab 4 分鐘即達，精選 25+ 個偏年輕街頭風的越南潮牌與銀飾配件，品牌陣容與 Union Square 店零重複，必兩間一起收！離晚餐 4P\'s 走路僅 3 分鐘。',
+        url: 'https://maps.app.goo.gl/Kf1nmuewMR9ZJ5AE9'
+      },
+      {
+        id: 'd3-7', day: 3, order: 7, cat: 'sight', district: '第一郡 Q1',
+        name: 'STRESSMAMA（Hai Bà Trưng 市區店）',
+        lat: 10.7875, lng: 106.6932,
+        time: '18:30 IG 必逛暗黑街頭潮牌',
+        hours: '09:00–21:45｜4.8★（790+評）',
+        note: '✨ IG 推薦潮牌市區門市（214 Hai Bà Trưng）！就在 4P\'s 同一條街上往北走 6 分鐘，不用特別過橋去草田就能逛爆暗黑美式街頭服飾，逛完走回頭吃披薩超順！',
+        url: gmap('STRESSMAMA 214 Hai Ba Trung District 1 Ho Chi Minh City')
+      },
+      {
+        id: 'd3-8', day: 3, order: 8, cat: 'food', district: '第三郡 Q3',
+        name: 'Pizza 4P\'s（Hai Bà Trưng 店）',
+        lat: 10.7833, lng: 106.6972,
         time: '19:15 週六必吃晚餐',
-        hours: '11:00–23:00｜4.9★（3,000+評）',
+        hours: '10:00–23:00（週六）｜4.9★（2.5萬+評）',
         booking: true,
-        note: '✨ IG 踩點清單！從 Spa 走路 2 分鐘就到！越南現象級日義窯烤披薩，必點自製鮮奶 Burrata 帕瑪火腿披薩（可雙拼）＋蟹肉番茄奶油義大利麵，週六晚間務必提前官網訂位！',
-        url: gmap('Pizza 4Ps Tran Ngoc Dien 44 Tran Ngoc Dien Ho Chi Minh City')
+        note: '✨ 指定分店（151A-151B Hai Bà Trưng）！就在 Rue Miche Boutique 與 STRESSMAMA 中間步行 3–5 分鐘，超美開放式窯烤吧台，必點自製鮮奶 Burrata 帕瑪火腿披薩（可雙拼）＋蟹肉番茄奶油義大利麵，週六晚間務必提前官網訂位！',
+        url: 'https://maps.app.goo.gl/J4miHZesKzpjvmzb8?g_st=ac'
       },
 
       // Day 4 (12/6 Sun) - Tây Ninh Day Trip: Cao Dai Holy See + Ba Den Mountain + Anan Saigon Dinner
