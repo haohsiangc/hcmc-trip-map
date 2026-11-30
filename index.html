@@ -164,7 +164,8 @@
           <span class="text-[var(--muted-foreground)]">OpenStreetMap 真實街道・滾輪/雙指縮放・點地標看導航</span>
           <div class="flex flex-wrap items-center gap-1 shrink-0">
             <button id="tileOsm" class="px-2 py-1 rounded border text-xs transition-colors">OSM 標準</button>
-            <button id="tileVoyager" class="px-2 py-1 rounded border text-xs transition-colors">清爽街道</button>
+            <button id="tileHot" class="px-2 py-1 rounded border text-xs transition-colors">清爽街道</button>
+            <button id="tileEsri" class="px-2 py-1 rounded border text-xs transition-colors">Esri 街道</button>
             <button id="toggleLabels" class="px-2 py-1 rounded border text-xs transition-colors" title="切換顯示所有店名">顯示店名</button>
             <button id="resetView" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)]">重置視角</button>
           </div>
@@ -211,13 +212,13 @@
 
   <script>
     const DAY_META = [
-      { id: 0, label: '全部 6 天', short: '全部', theme: '40 個精選美食・精品咖啡・頂級按摩・換匯採買據點（已整合你的 IG 推薦清單 ✨）' },
-      { id: 1, label: 'Day 1 (12/3 四)', short: 'D1 抵達×第一郡', theme: '10:25 抵胡志明 → 錦麗河粉 → 同起街合法換匯 → The Workshop → Miu Miu 按摩 → 濱城美食' },
-      { id: 2, label: 'Day 2 (12/4 五)', short: 'D2 第三郡×海鮮街', theme: '石鍋河粉 → Every Half → IG 4.9★ Đào Liễu 家常菜 → 粉紅教堂 → 黑暗按摩 → 第四郡炒螺' },
+      { id: 0, label: '全部 6 天', short: '全部', theme: '43 個精選據點（市區 40 站＋Day 4 西寧黑婆山＆高台教一日遊，點各天看每日順路動線）' },
+      { id: 1, label: 'Day 1 (12/3 四)', short: 'D1 抵達×第一郡', theme: '10:25 抵胡志明 → 錦麗河粉 → 同起街換匯 → The Workshop＆26號老宅 → 中央郵局 → Miu Miu 按摩 → 濱城美食' },
+      { id: 2, label: 'Day 2 (12/4 五)', short: 'D2 第三郡×海鮮街', theme: '88年炭火咖啡＆石鍋河粉 → Every Half → IG 4.9★ Đào Liễu → 粉紅教堂 → 黑暗按摩 → 第四郡炒螺' },
       { id: 3, label: 'Day 3 (12/5 六)', short: 'D3 草田慢活日', theme: '草田 Thảo Điền：旗艦烘豆 → 越法老宅 → IG 美術館潮店 STRESSMAMA → 花園 Spa → Pizza 4P\'s' },
-      { id: 4, label: 'Day 4 (12/6 日)', short: 'D4 老城×米其林一星', theme: '88 年炭火咖啡 → 蛋咖啡 → 26 Lý Tự Trọng（陶藝咖啡＆越共椰奶咖）→ 越式洗頭 → Anan' },
-      { id: 5, label: 'Day 5 (12/7 一)', short: 'D5 堤岸×採買宵夜', theme: '東源雞飯＆天后宮 → Little HaNoi 蛋咖啡＆Marou → Hum Spa → 炒螺 → 超市挖寶＆深夜碎米飯' },
-      { id: 6, label: 'Day 6 (12/8 二)', short: 'D6 鐵板牛×返台', theme: 'IG 爆紅越式鐵板牛 Bò Né Bà Nũi → 最後一杯蛋咖啡 → 外帶法國麵包 → 13:45 出發機場（16:45 VN570）' }
+      { id: 4, label: 'Day 4 (12/6 日)', short: 'D4 黑婆山×高台教', theme: '西寧一日包車/跟團：12:00 高台教總教廷午間大典 → 西寧嫩牛肉 → 黑婆山 986m 纜車 → 返市區吃米其林一星 Anan' },
+      { id: 5, label: 'Day 5 (12/7 一)', short: 'D5 堤岸×採買宵夜', theme: '東源雞飯＆天后宮 → 雞絲油飯＆蛋咖啡＆Marou → Hum Spa → 炒螺 → 超市挖寶＆深夜碎米飯' },
+      { id: 6, label: 'Day 6 (12/8 二)', short: 'D6 鐵板牛×洗頭返台', theme: '越式鐵板牛 Bò Né → 最後一杯蛋咖啡 → Mộc Kim 越式洗頭頭療 → 外帶法國麵包 → 13:45 出發機場（16:45 VN570）' }
     ];
 
     const CAT_STYLE = {
@@ -265,7 +266,7 @@
         id: 'd1-3', day: 1, order: 3, cat: 'cafe', district: '第一郡 Q1',
         name: 'The Workshop Coffee',
         lat: 10.7755, lng: 106.7042,
-        time: '14:30 下午咖啡',
+        time: '14:20 下午咖啡',
         hours: '08:00–20:00｜4.4★',
         note: '✨ IG 推薦！藏身殖民老樓二樓的西貢第一代精品咖啡先驅，復古寬敞，手沖、虹吸、AeroPress 水準都很高。',
         url: gmap('The Workshop Coffee 27 Ngo Duc Ke District 1 Ho Chi Minh City')
@@ -274,32 +275,50 @@
         id: 'd1-4', day: 1, order: 4, cat: 'sight', district: '第一郡 Q1',
         name: '咖啡公寓 & 阮惠步行街',
         lat: 10.7745, lng: 106.7037,
-        time: '16:00 散步',
+        time: '15:20 散步',
         hours: '07:00–22:00（依各店）',
-        note: '就在 The Workshop 轉角，9 層老國宅咖啡與選物聚落（2F 就有 Gốm Sài Gòn 陶藝咖啡分店，樓上也有 % Arabica），傍晚走逛阮惠步行街很舒服。',
+        note: '就在 The Workshop 轉角，9 層老國宅咖啡與選物聚落（2F 有 Gốm Sài Gòn 分店，樓上也有 % Arabica）。',
         url: gmap('The Cafe Apartments 42 Nguyen Hue District 1 Ho Chi Minh City')
       },
       {
-        id: 'd1-5', day: 1, order: 5, cat: 'spa', district: '第一郡 Q1',
+        id: 'd1-5', day: 1, order: 5, cat: 'cafe', district: '第一郡 Q1',
+        name: '26 Lý Tự Trọng 老宅：Gốm Sài Gòn 陶藝咖啡 & Cộng Cà Phê',
+        lat: 10.7773, lng: 106.7023,
+        time: '16:00 IG 雙店一次踩點',
+        hours: 'Cộng 07:00–22:30｜Gốm 08:00–18:00',
+        note: '✨ IG 踩點兩大名店藏在同一棟法式老公寓！二樓 Gốm Sài Gòn（4.7★）賞手工陶藝喝咖啡，同棟喝 Cộng Cà Phê 招牌椰奶咖啡冰沙。',
+        url: gmap('Gom Sai Gon 26 Ly Tu Trong District 1 Ho Chi Minh City')
+      },
+      {
+        id: 'd1-6', day: 1, order: 6, cat: 'sight', district: '第一郡 Q1',
+        name: '西貢中央郵局 & 阮文平書街',
+        lat: 10.7798, lng: 106.7000,
+        time: '16:45 殖民老街散步',
+        hours: '郵局 07:30–18:00｜書街 08:00–21:00',
+        note: '從 26 Lý Tự Trọng 走路 4 分鐘即達！百年黃牆拱頂法式郵局與林蔭書街，順路散步過去按摩剛好。',
+        url: gmap('Saigon Central Post Office 2 Cong xa Paris District 1 Ho Chi Minh City')
+      },
+      {
+        id: 'd1-7', day: 1, order: 7, cat: 'spa', district: '第一郡 Q1',
         name: 'Miu Miu Spa 1',
         lat: 10.7810, lng: 106.7055,
-        time: '17:30 落地鬆一下',
+        time: '17:45 落地鬆一下',
         hours: '09:30–23:00（週二公休）｜4.6★',
         booking: true,
         note: '胡志明長紅口碑王！可填表精準指定力道與加強部位，熱石、指壓、精油都很穩，按完附薑茶與冰淇淋，務必提前預約。',
         url: gmap('Miu Miu Spa 1 4 Chu Manh Trinh District 1 Ho Chi Minh City')
       },
       {
-        id: 'd1-6', day: 1, order: 6, cat: 'food', district: '第一郡 Q1',
+        id: 'd1-8', day: 1, order: 8, cat: 'food', district: '第一郡 Q1',
         name: 'Bếp Mẹ Ỉn（濱城總店）',
         lat: 10.7726, lng: 106.6976,
-        time: '19:30 晚餐',
+        time: '19:45 晚餐',
         hours: '10:30–22:30｜4.6★（1.3萬+評）',
         note: '米其林必比登！濱城市場旁巷內，必點脆皮越式煎餅（Bánh Xèo）、椰子炒飯、香茅烤豬肉串。',
         url: gmap('Bep Me In 136/9 Le Thanh Ton District 1 Ho Chi Minh City')
       },
       {
-        id: 'd1-7', day: 1, order: 7, cat: 'food', district: '第一郡 Q1',
+        id: 'd1-9', day: 1, order: 9, cat: 'food', district: '第一郡 Q1',
         name: 'Bánh Mì Huynh Hoa',
         lat: 10.7707, lng: 106.6924,
         time: '21:15 外帶宵夜',
@@ -310,25 +329,34 @@
 
       // Day 2 (12/4 Fri)
       {
-        id: 'd2-1', day: 2, order: 1, cat: 'food', district: '第一郡 Q1',
+        id: 'd2-1', day: 2, order: 1, cat: 'cafe', district: '第三郡 Q3',
+        name: 'Cheo Leo Cafe（88 年炭火絲襪咖啡）',
+        lat: 10.7706, lng: 106.6788,
+        time: '08:15 老派西貢晨咖',
+        hours: '06:00–18:00（週一公休）｜4.4★',
+        note: '1938 年開業至今、離住宿僅 7 分鐘！巷弄內用陶壺與炭火慢煮布袋濾網咖啡，必喝招牌冰咖啡或 Bạc Xỉu（煉乳奶咖）。',
+        url: gmap('Cheo Leo Cafe 109/36 Nguyen Thien Thuat District 3 Ho Chi Minh City')
+      },
+      {
+        id: 'd2-2', day: 2, order: 2, cat: 'food', district: '第一郡 Q1',
         name: 'Phở Việt Nam（濱城店）',
         lat: 10.7717, lng: 106.6956,
-        time: '09:00 早餐',
+        time: '09:15 早餐',
         hours: '06:00–03:00｜4.5★',
         note: '✨ IG 踩點清單＋米其林必比登！招牌是手工現拉河粉＋滾燙石鍋河粉（Phở Thố Đá），自己把生牛肉涮進滾湯裡超鮮甜。',
         url: gmap('Pho Viet Nam 14 Pham Hong Thai District 1 Ho Chi Minh City')
       },
       {
-        id: 'd2-2', day: 2, order: 2, cat: 'cafe', district: '第三郡 Q3',
+        id: 'd2-3', day: 2, order: 3, cat: 'cafe', district: '第三郡 Q3',
         name: 'Every Half Coffee Roasters（Võ Thị Sáu）',
         lat: 10.7834, lng: 106.6870,
-        time: '10:30 上午咖啡',
+        time: '10:45 上午咖啡',
         hours: '07:00–21:30｜4.8★',
         note: '近年胡志明口碑最強精品烘焙之一！主打越南大叻／得樂單一產區豆，手沖與特色越式奶咖水準極高。',
         url: gmap('Every Half Coffee Roasters 232/23 Vo Thi Sau District 3 Ho Chi Minh City')
       },
       {
-        id: 'd2-3', day: 2, order: 3, cat: 'food', district: '第三郡 Q3',
+        id: 'd2-4', day: 2, order: 4, cat: 'food', district: '第三郡 Q3',
         name: 'Đào Liễu（巷弄老宅越南家常菜）',
         lat: 10.7881, lng: 106.6889,
         time: '12:00 午餐（IG 4.9★ 私藏）',
@@ -337,7 +365,7 @@
         url: gmap('Dao Lieu 27/27 Huynh Tinh Cua District 3 Ho Chi Minh City')
       },
       {
-        id: 'd2-4', day: 2, order: 4, cat: 'sight', district: '第三郡 Q3',
+        id: 'd2-5', day: 2, order: 5, cat: 'sight', district: '第三郡 Q3',
         name: '粉紅教堂（新定教堂）',
         lat: 10.7890, lng: 106.6908,
         time: '13:30 順遊拍照',
@@ -346,7 +374,7 @@
         url: gmap('Tan Dinh Church 289 Hai Ba Trung District 3 Ho Chi Minh City')
       },
       {
-        id: 'd2-5', day: 2, order: 5, cat: 'food', district: '第一郡 Q1',
+        id: 'd2-6', day: 2, order: 6, cat: 'food', district: '第一郡 Q1',
         name: 'Bánh Xèo 46A（越式脆皮煎餅・順吃點心）',
         lat: 10.7905, lng: 106.6915,
         time: '13:50 點心/備選午餐',
@@ -355,7 +383,7 @@
         url: gmap('Banh Xeo 46A 46A Dinh Cong Trang District 1 Ho Chi Minh City')
       },
       {
-        id: 'd2-6', day: 2, order: 6, cat: 'cafe', district: '第一郡 Q1',
+        id: 'd2-7', day: 2, order: 7, cat: 'cafe', district: '第一郡 Q1',
         name: '96B Cafe & Roastery',
         lat: 10.7902, lng: 106.6962,
         time: '14:45 職人手沖',
@@ -364,7 +392,7 @@
         url: gmap('96B Cafe & Roastery 96B Phan Ngu Da Kao District 1 Ho Chi Minh City')
       },
       {
-        id: 'd2-7', day: 2, order: 7, cat: 'spa', district: '第一郡 Q1',
+        id: 'd2-8', day: 2, order: 8, cat: 'spa', district: '第一郡 Q1',
         name: 'Noir. Spa in the Dark（黑暗按摩）',
         lat: 10.7866, lng: 106.6945,
         time: '16:30 必體驗按摩',
@@ -374,7 +402,7 @@
         url: gmap('Noir. Spa 178B Hai Ba Trung District 1 Ho Chi Minh City')
       },
       {
-        id: 'd2-8', day: 2, order: 8, cat: 'food', district: '第四郡 Q4',
+        id: 'd2-9', day: 2, order: 9, cat: 'food', district: '第四郡 Q4',
         name: 'Ốc Oanh（第四郡海鮮炒螺街）',
         lat: 10.7610, lng: 106.7037,
         time: '19:30 晚餐＆宵夜',
@@ -442,79 +470,53 @@
         url: gmap('Pizza 4Ps Tran Ngoc Dien 44 Tran Ngoc Dien Ho Chi Minh City')
       },
 
-      // Day 4 (12/6 Sun)
+      // Day 4 (12/6 Sun) - Tây Ninh Day Trip: Cao Dai Holy See + Ba Den Mountain + Anan Saigon Dinner
       {
-        id: 'd4-1', day: 4, order: 1, cat: 'cafe', district: '第三郡 Q3',
-        name: 'Cheo Leo Cafe（88 年炭火絲襪咖啡）',
-        lat: 10.7706, lng: 106.6788,
-        time: '08:30 老派西貢晨咖',
-        hours: '06:00–18:00（週一公休）｜4.4★',
-        note: '1938 年開業至今、離住宿僅 7 分鐘！巷弄內用陶壺與炭火慢煮布袋濾網咖啡，必喝招牌冰咖啡或 Bạc Xỉu（煉乳奶咖）。',
-        url: gmap('Cheo Leo Cafe 109/36 Nguyen Thien Thuat District 3 Ho Chi Minh City')
-      },
-      {
-        id: 'd4-2', day: 4, order: 2, cat: 'food', district: '第一郡 Q1',
-        name: 'Xôi Gà Number One（雞絲油飯）',
-        lat: 10.7731, lng: 106.6989,
-        time: '10:30 早午餐',
-        hours: '06:30–20:30｜4.5★ 米其林必比登',
-        note: '米其林必比登街頭神店！油亮Q彈糯米飯鋪滿撕雞肉、油蔥酥與濃郁肝醬，份量精巧留肚子喝咖啡。',
-        url: gmap('Xoi Ga Number One 15 Nguyen Trung Truc District 1 Ho Chi Minh City')
-      },
-      {
-        id: 'd4-3', day: 4, order: 3, cat: 'cafe', district: '第一郡 Q1',
-        name: 'Tonkin Specialty Coffee（蛋咖啡）',
-        lat: 10.7726, lng: 106.6968,
-        time: '11:30 必喝蛋咖啡',
-        hours: '08:00–21:00｜4.8★（4,800+評）',
-        note: '西貢蛋咖啡天花板！上層蛋奶泡像烤布蕾般香濃完全不腥，招牌「蛋咖啡」與「鹹咖啡（Cà Phê Muối）」必點。',
-        url: gmap('Tonkin Specialty Coffee 91 Ly Tu Trong District 1 Ho Chi Minh City')
-      },
-      {
-        id: 'd4-4', day: 4, order: 4, cat: 'cafe', district: '第一郡 Q1',
-        name: '26 Lý Tự Trọng 老宅：Gốm Sài Gòn 陶藝咖啡 & Cộng Cà Phê',
-        lat: 10.7773, lng: 106.7023,
-        time: '12:45 IG 雙店一次踩點',
-        hours: 'Cộng 07:00–22:30｜Gốm 08:00–18:00',
-        note: '✨ IG 踩點兩大名店藏在同一棟法式老公寓 26 Lý Tự Trọng！二樓 Gốm Sài Gòn（4.7★）邊喝咖啡邊賞手工陶藝，同棟就能喝 Cộng Cà Phê 招牌椰奶咖啡冰沙！',
-        url: gmap('Gom Sai Gon 26 Ly Tu Trong District 1 Ho Chi Minh City')
-      },
-      {
-        id: 'd4-5', day: 4, order: 5, cat: 'sight', district: '第一郡 Q1',
-        name: '西貢中央郵局 & 阮文平書街',
-        lat: 10.7798, lng: 106.7000,
-        time: '14:00 殖民老街散步',
-        hours: '郵局 07:30–18:00｜書街 08:00–21:00',
-        note: '從 26 Lý Tự Trọng 走路 4 分鐘即達！百年黃牆拱頂法式郵局，旁邊林蔭書街有很多獨立小書攤，散步超愜意。',
-        url: gmap('Saigon Central Post Office 2 Cong xa Paris District 1 Ho Chi Minh City')
-      },
-      {
-        id: 'd4-6', day: 4, order: 6, cat: 'spa', district: '第一郡 Q1',
-        name: 'Mộc Kim Spa & Beauty（越式洗頭＋頭療）',
-        lat: 10.7854, lng: 106.7014,
-        time: '15:15 越式洗頭體驗',
-        hours: '08:30–21:30｜4.9★（3,400+評）',
+        id: 'd4-1', day: 4, order: 1, cat: 'sight', district: '西寧省 Tây Ninh',
+        name: '高台教總教廷（Tòa Thánh Tây Ninh）',
+        lat: 11.3005, lng: 106.1334,
+        time: '11:30 必看 12:00 午間祈禱儀式',
+        hours: '免費參觀｜儀式 06:00 / 12:00 / 18:00｜4.7★',
         booking: true,
-        note: '胡志明人氣極高的質感頭療 Spa！結合草藥湯洗頭、水循環SPA、臉部清潔與肩頸撥筋，洗完神清氣爽準備吃大餐。',
-        url: gmap('Moc Kim Spa 12L Nguyen Thi Minh Khai District 1 Ho Chi Minh City')
+        note: '建議 09:00 從 Kiều by KITA 包車出發（約 2–2.5 小時）！11:30 抵達上二樓觀禮迴廊，12:00 整點看數百名白袍／紅黃藍袍信眾齊頌的震撼儀式（衣著需過肩過膝、脫鞋入場、禁開閃光燈）。',
+        url: gmap('Tay Ninh Holy See Cao Dai Temple Pham Ho Phap Tay Ninh Vietnam')
       },
       {
-        id: 'd4-7', day: 4, order: 7, cat: 'food', district: '第一郡 Q1',
+        id: 'd4-2', day: 4, order: 2, cat: 'food', district: '西寧省 Tây Ninh',
+        name: 'Bò Tơ Tây Ninh Năm Sánh（西寧嫩牛肉）',
+        lat: 11.2920, lng: 106.1150,
+        time: '13:00 西寧必吃特色午餐',
+        hours: '08:00–22:00｜4.0★（2,500+評）',
+        note: '高台教總教廷開車 8 分鐘！西寧最有名的嫩小牛肉（Bò Tơ）名店，必點炭烤／清蒸嫩牛肉＋露水米紙（Bánh Tráng Phơi Sương）包野菜沾醬；也可選擇上黑婆山頂吃 Vân Sơn 景觀自助餐。',
+        url: gmap('Bo To Tay Ninh Nam Sanh Quoc Lo 22B Tay Ninh Vietnam')
+      },
+      {
+        id: 'd4-3', day: 4, order: 3, cat: 'sight', district: '西寧省 Tây Ninh',
+        name: '黑婆山（Sun World Ba Den Mountain）',
+        lat: 11.3824, lng: 106.1702,
+        time: '14:20 搭纜車攻頂 986m 南部屋脊',
+        hours: '週日纜車 05:30–20:30｜4.8★（2,800+評）',
+        booking: true,
+        note: '開車 20 分鐘抵達！建議事先在 Klook/Trip.com 買好「雲山山頂＋靈山寺」雙線纜車聯票免排隊：上 986m 山頂看亞洲最高青銅觀音像、巨型彌勒佛噴泉廣場、24K 金佛與壯闊雲海，約 17:00 啟程返胡志明市。',
+        url: gmap('Sun World Ba Den Mountain Tay Ninh Vietnam')
+      },
+      {
+        id: 'd4-4', day: 4, order: 4, cat: 'food', district: '第一郡 Q1',
         name: 'Anan Saigon（米其林一星）',
         lat: 10.7706, lng: 106.7024,
-        time: '18:30 星級晚餐＆酒吧',
+        time: '20:00 返市區星級慶功晚餐',
         hours: '17:00–23:00（週一公休）｜米其林一星',
         booking: true,
-        note: '藏身老菜市場裡的胡志明米其林一星！把河粉、法國麵包、煎餅變成現代創意料理；飯後可上樓去 Nhau Nhau 喝一杯。務必提前訂位！',
+        note: '約 19:15 回到胡志明市區，建議預約 20:00 場次！藏身老菜市場的米其林一星現代越菜，飯後可直上樓頂 Nhau Nhau 喝一杯。週一公休所以週日晚間最剛好！',
         url: gmap('Anan Saigon 89 Ton That Dam District 1 Ho Chi Minh City')
       },
 
-      // Day 5 (12/7 Mon) - District 5 Cho Lon + Relaxation + Supermarket + Late-night Com Tam
+      // Day 5 (12/7 Mon) - District 5 Cho Lon + D1 Coffee/Food + Relaxation + Supermarket + Late-night Com Tam
       {
         id: 'd5-1', day: 5, order: 1, cat: 'food', district: '第五郡 Q5',
         name: 'Cơm Gà Đông Nguyên（東源雞飯）',
         lat: 10.7536, lng: 106.6632,
-        time: '10:30 早午餐',
+        time: '10:00 早午餐',
         hours: '09:00–20:30｜第五郡傳奇老店',
         note: '離住宿車程 5 分鐘！堤岸華人區超強老字號，招牌白斬走地雞皮脆肉彈、雞油飯粒粒分明，必搭一盅藥膳燉湯。',
         url: gmap('Com Ga Dong Nguyen 801 Nguyen Trai District 5 Ho Chi Minh City')
@@ -523,7 +525,7 @@
         id: 'd5-2', day: 5, order: 2, cat: 'sight', district: '第五郡 Q5',
         name: '天后宮（穗城會館）',
         lat: 10.7534, lng: 106.6612,
-        time: '11:45 老城散步',
+        time: '11:15 老城散步',
         hours: '06:00–17:30｜免費參觀',
         note: '就在東源雞飯旁走路 2 分鐘！超過 250 年歷史的廣東華人古廟，屋頂懸掛整片螺旋大盤香極具攝影張力。',
         url: gmap('Thien Hau Temple 710 Nguyen Trai District 5 Ho Chi Minh City')
@@ -532,50 +534,68 @@
         id: 'd5-3', day: 5, order: 3, cat: 'food', district: '第五郡 Q5',
         name: 'Chè Hà Ký（何記糖水）',
         lat: 10.7525, lng: 106.6596,
-        time: '12:30 消暑甜點',
+        time: '12:00 消暑甜點',
         hours: '10:00–22:30｜4.1★（1,600+評）',
         note: '堤岸 30 年古早味港越糖水舖！必點香濃黑芝麻糊、清補涼、銀耳蓮子或龜苓膏，一碗只要台幣 30～50 元。',
         url: gmap('Che Ha Ky 138 Chau Van Liem District 5 Ho Chi Minh City')
       },
       {
-        id: 'd5-4', day: 5, order: 4, cat: 'cafe', district: '第一郡 Q1',
-        name: 'Little HaNoi Egg Coffee（Ký Con 店）',
-        lat: 10.7685, lng: 106.6976,
-        time: '14:00 河內蛋咖啡',
-        hours: '07:00–21:30｜4.8★（1,500+評）',
-        note: '✨ IG 踩點清單！藏在 Ký Con 街巷內的老派河內風咖啡館，招牌濃厚蛋咖啡＋芒果吐司人氣超高，走路 2 分鐘即達下站 Marou 巧克力！',
-        url: gmap('Little HaNoi Egg Coffee 167 Ky Con District 1 Ho Chi Minh City')
+        id: 'd5-4', day: 5, order: 4, cat: 'food', district: '第一郡 Q1',
+        name: 'Xôi Gà Number One（雞絲油飯）',
+        lat: 10.7731, lng: 106.6989,
+        time: '13:15 午後小點',
+        hours: '06:30–20:30｜4.5★ 米其林必比登',
+        note: '米其林必比登街頭神店！油亮 Q 彈糯米飯鋪滿撕雞肉、油蔥酥與濃郁肝醬，份量精巧超適合當點心。',
+        url: gmap('Xoi Ga Number One 15 Nguyen Trung Truc District 1 Ho Chi Minh City')
       },
       {
         id: 'd5-5', day: 5, order: 5, cat: 'cafe', district: '第一郡 Q1',
+        name: 'Tonkin Specialty Coffee（蛋咖啡／鹹咖啡）',
+        lat: 10.7726, lng: 106.6968,
+        time: '13:45 必喝蛋咖啡',
+        hours: '08:00–21:00｜4.8★（4,800+評）',
+        note: '就在雞絲油飯步行 2 分鐘處！上層蛋奶泡像烤布蕾般香濃完全不腥，招牌「蛋咖啡」與「鹹咖啡（Cà Phê Muối）」必點。',
+        url: gmap('Tonkin Specialty Coffee 91 Ly Tu Trong District 1 Ho Chi Minh City')
+      },
+      {
+        id: 'd5-6', day: 5, order: 6, cat: 'cafe', district: '第一郡 Q1',
+        name: 'Little HaNoi Egg Coffee（Ký Con 店）',
+        lat: 10.7685, lng: 106.6976,
+        time: '14:45 河內蛋咖啡（與上站可二選一）',
+        hours: '07:00–21:30｜4.8★（1,500+評）',
+        note: '✨ IG 踩點清單！藏在 Ký Con 街巷內的老派河內風咖啡館，招牌濃厚蛋咖啡＋芒果吐司人氣超高，走路 2 分鐘即達下站 Marou！',
+        url: gmap('Little HaNoi Egg Coffee 167 Ky Con District 1 Ho Chi Minh City')
+      },
+      {
+        id: 'd5-7', day: 5, order: 7, cat: 'cafe', district: '第一郡 Q1',
         name: 'Maison Marou Flagship Saigon',
         lat: 10.7689, lng: 106.6987,
-        time: '15:00 國寶可可＆伴手禮',
+        time: '15:30 國寶可可＆伴手禮',
         hours: '09:00–22:00｜越南單一產區巧克力',
         note: '享譽全球的越南 Bean-to-Bar 巧克力工坊！內用喝濃郁冰可可＋巧克力塔，順便掃高顏值伴手禮。',
         url: gmap('Maison Marou Flagship Saigon 169 Calmette District 1 Ho Chi Minh City')
       },
       {
-        id: 'd5-6', day: 5, order: 6, cat: 'spa', district: '第一郡 Q1',
+        id: 'd5-8', day: 5, order: 8, cat: 'spa', district: '第一郡 Q1',
         name: 'Hum Spa（禪意療癒按摩）',
         lat: 10.7712, lng: 106.6908,
-        time: '16:45 終極放鬆',
+        time: '17:00 爬山隔天終極放鬆',
         hours: '10:00–22:00｜4.7★（970+評）',
         booking: true,
-        note: '東方禪意靜謐空間，結合溫熱草藥包、頌缽放鬆與深層經絡按摩，口碑超穩；按完去旁邊炒螺或超市都超近！',
+        note: '東方禪意靜謐空間，結合溫熱草藥包、頌缽放鬆與深層經絡按摩，剛好幫前一天黑婆山鐵腿徹底紓壓！',
         url: gmap('Hum Spa 114 Le Thi Rieng District 1 Ho Chi Minh City')
       },
       {
-        id: 'd5-7', day: 5, order: 7, cat: 'food', district: '第一郡 Q1',
+        id: 'd5-9', day: 5, order: 9, cat: 'food', district: '第一郡 Q1',
         name: 'Ốc Đào（巷弄人氣炒螺海鮮）',
         lat: 10.7647, lng: 106.6873,
-        time: '19:00 晚餐',
+        time: '19:15 晚餐',
         hours: '10:30–22:30｜在地人私藏',
         note: '在住宿與第一郡交界的 Nguyễn Trãi 巷內，奶油玉米炒螺、香茅蛤蜊超下酒。',
         url: gmap('Oc Dao 212B/D48 Nguyen Trai District 1 Ho Chi Minh City')
       },
       {
-        id: 'd5-8', day: 5, order: 8, cat: 'sight', district: '第一郡 Q1',
+        id: 'd5-10', day: 5, order: 10, cat: 'sight', district: '第一郡 Q1',
         name: 'Co.opmart Cống Quỳnh（在地超市挖寶）',
         lat: 10.7652, lng: 106.6852,
         time: '20:30 伴手禮大採購',
@@ -584,7 +604,7 @@
         url: gmap('Co.opmart Cong Quynh 189C Cong Quynh District 1 Ho Chi Minh City')
       },
       {
-        id: 'd5-9', day: 5, order: 9, cat: 'food', district: '第一郡 Q1',
+        id: 'd5-11', day: 5, order: 11, cat: 'food', district: '第一郡 Q1',
         name: 'Cơm Tấm Đề Thám（范五老街巷弄深夜碎米飯）',
         lat: 10.7681, lng: 106.6932,
         time: '22:00 宵夜備選',
@@ -598,25 +618,35 @@
         id: 'd6-1', day: 6, order: 1, cat: 'food', district: '第一郡 Q1',
         name: 'Bò Né Bà Nũi（越式鐵板牛早餐）',
         lat: 10.7694, lng: 106.6979,
-        time: '09:30 必吃鐵板牛早餐',
+        time: '09:00 必吃鐵板牛早餐',
         hours: '07:20–22:00｜4.2★（2,000+評）',
-        note: '✨ IG 爆紅早餐！滋滋作響的鐵板嫩牛肉＋太陽蛋＋肝醬火腿，配酥脆法國麵包沾醬超香（點招牌綜合 Bò Thập Cẩm 約 83,000 VND，只收現金，口味偏油香很過癮）。離 Day 5 Marou 也只有 1 分鐘步程！',
+        note: '✨ IG 爆紅早餐！滋滋作響的鐵板嫩牛肉＋太陽蛋＋肝醬火腿，配酥脆法國麵包沾醬超香（點招牌綜合 Bò Thập Cẩm 約 83,000 VND，只收現金）。',
         url: gmap('Bo Ne Ba Nui 94 Nguyen Thai Binh District 1 Ho Chi Minh City')
       },
       {
         id: 'd6-2', day: 6, order: 2, cat: 'cafe', district: '第一郡 Q1',
         name: 'Tonkin Garden Egg Coffee',
         lat: 10.7664, lng: 106.6939,
-        time: '10:45 返台前最後一杯咖啡',
+        time: '10:00 返台前最後一杯咖啡',
         hours: '07:30–22:00｜4.9★（3,800+評）',
         note: '從鐵板牛走路 5 分鐘就到！在庭院老屋喝返台前最後一杯蛋咖啡剛好解膩。',
         url: gmap('Tonkin Garden Egg Coffee 135/50 Tran Hung Dao District 1 Ho Chi Minh City')
       },
       {
-        id: 'd6-3', day: 6, order: 3, cat: 'food', district: '第一郡 Q1',
+        id: 'd6-3', day: 6, order: 3, cat: 'spa', district: '第一郡 Q1',
+        name: 'Mộc Kim Spa & Beauty（越式洗頭＋頭療）',
+        lat: 10.7854, lng: 106.7014,
+        time: '11:00 搭機前超爽越式洗頭',
+        hours: '08:30–21:30｜4.9★（3,400+評）',
+        booking: true,
+        note: '上飛機前最完美的收尾！草藥湯洗頭＋水循環頭療＋肩頸放鬆，洗得香噴噴直接準備去搭 16:45 VN570 班機！',
+        url: gmap('Moc Kim Spa 12L Nguyen Thi Minh Khai District 1 Ho Chi Minh City')
+      },
+      {
+        id: 'd6-4', day: 6, order: 4, cat: 'food', district: '第一郡 Q1',
         name: 'Bánh Mì Bà Huynh（Madam Win）',
         lat: 10.7652, lng: 106.6878,
-        time: '12:15 順路外帶上飛機/候機吃',
+        time: '12:45 順路外帶上飛機/候機吃',
         hours: '06:00–22:00｜4.5★（3,700+評）',
         note: '回飯店順路！離住宿僅 4 分鐘，出自 Huynh Hoa 同源風味、料爆多又酥脆，外帶去機場候機吃剛剛好，13:45 從 Kiều by KITA 搭 Grab 赴機場（16:45 VN570）。',
         url: gmap('Banh Mi Ba Huynh 197A Nguyen Trai District 1 Ho Chi Minh City')
@@ -646,10 +676,14 @@
         maxZoom: 19,
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
       }),
-      voyager: L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-        subdomains: 'abcd',
-        maxZoom: 20,
-        attribution: '&copy; OpenStreetMap &copy; CARTO'
+      hot: L.tileLayer('https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png', {
+        subdomains: 'abc',
+        maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, HOT'
+      }),
+      esri: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+        maxZoom: 19,
+        attribution: 'Tiles &copy; Esri'
       })
     };
     tileLayers.osm.addTo(map);
@@ -709,7 +743,8 @@
           : 'border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)]'
       }`;
       document.getElementById('tileOsm').className = btnClass(activeTile === 'osm');
-      document.getElementById('tileVoyager').className = btnClass(activeTile === 'voyager');
+      document.getElementById('tileHot').className = btnClass(activeTile === 'hot');
+      document.getElementById('tileEsri').className = btnClass(activeTile === 'esri');
 
       const lblBtn = document.getElementById('toggleLabels');
       lblBtn.textContent = showAllLabels ? '隱藏店名' : '顯示店名';
@@ -875,7 +910,10 @@
     function fitToActive() {
       const list = getFilteredPlaces();
       if (!list.length) return;
-      const bounds = L.latLngBounds(list.map(p => [p.lat, p.lng]));
+      // On "All 6 Days" view, focus on Ho Chi Minh City spots so Tây Ninh (100 km NW) doesn't shrink the city pins
+      const focusList = activeDay === 0 ? list.filter(p => p.lat < 11.0) : list;
+      const targets = focusList.length ? focusList : list;
+      const bounds = L.latLngBounds(targets.map(p => [p.lat, p.lng]));
       map.fitBounds(bounds, { padding: [55, 55], maxZoom: 16 });
     }
 
@@ -890,7 +928,8 @@
     });
 
     document.getElementById('tileOsm').onclick = () => setTileStyle('osm');
-    document.getElementById('tileVoyager').onclick = () => setTileStyle('voyager');
+    document.getElementById('tileHot').onclick = () => setTileStyle('hot');
+    document.getElementById('tileEsri').onclick = () => setTileStyle('esri');
     document.getElementById('toggleLabels').onclick = () => {
       showAllLabels = !showAllLabels;
       renderControls();
