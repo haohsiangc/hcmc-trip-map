@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>胡志明市 6 天美食・咖啡・按摩互動地圖 (12/3–12/8)</title>
-  <meta name="description" content="40 個胡志明市與西寧黑婆山精選美食、咖啡、潮牌選物與按摩 Google Maps 互動地圖，含每日順路動線與一鍵導航。" />
+  <meta name="description" content="42 個胡志明市與西寧黑婆山精選美食、咖啡、潮牌選物與按摩 Google Maps 互動地圖，含每日順路動線與一鍵導航。" />
   <meta property="og:title" content="胡志明市 6 天美食・咖啡・按摩互動地圖 (12/3–12/8)" />
-  <meta property="og:description" content="40 個胡志明市與西寧精選美食、咖啡、潮牌與按摩據點，套用 Google Maps 原生繁中底圖，支援分天檢視動線與街景預覽。" />
+  <meta property="og:description" content="42 個胡志明市與西寧精選美食、咖啡、潮牌與按摩據點，套用 Google Maps 原生繁中底圖，支援分天檢視動線與街景預覽。" />
   <meta property="og:type" content="website" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
@@ -228,10 +228,10 @@
 
   <script>
     const DAY_META = [
-      { id: 0, label: '全部 6 天', short: '全部', theme: '40 個精選據點（市區 36 站＋D3 古芝地道＋D4 西寧黑婆山＆高台教，已標註所有確認預約）' },
+      { id: 0, label: '全部 6 天', short: '全部', theme: '42 個精選據點（市區 38 站＋D3 古芝地道＋D4 西寧黑婆山＆高台教，已標註所有確認預約）' },
       { id: 1, label: 'Day 1 (12/3 四)', short: 'D1 抵達×付訂金', theme: '皓翔先抵逛市區＋幫付 Miu Miu 訂金 → 晚餐＆黑暗按摩 → 日本街（友人 21:25 抵達胡志明入住）' },
       { id: 2, label: 'Day 2 (12/4 五)', short: 'D2 咖啡×15:00 Miu Miu', theme: '市區散步＆咖啡廳：Cheo Leo → Phở Việt Nam → Đào Liễu → 粉紅教堂 → 96B → ✅ 15:00 Miu Miu 按摩（5人）' },
-      { id: 3, label: 'Day 3 (12/5 六)', short: 'D3 古芝×4P\'s×洗頭', theme: '上午古芝地道 → 下午逛潮牌（COMPOUND／Rue Miche／Vincom）→ ✅ 17:45 Pizza 4P\'s → ✅ 20:00 Win Barbershop' },
+      { id: 3, label: 'Day 3 (12/5 六)', short: 'D3 古芝×4P\'s×洗頭', theme: '07:30–14:00 古芝地道 → 14:05 午餐（Propaganda／Quán Bụi 二選一）→ 逛潮牌 → ✅ 17:45 Pizza 4P\'s → ✅ 20:00 Win Barbershop' },
       { id: 4, label: 'Day 4 (12/6 日)', short: 'D4 黑婆山×高台教', theme: '西寧一日遊：12:00 高台教總教廷午間大典 → 西寧嫩牛肉 → 黑婆山 986m 纜車 → 返市區吃 Anan Saigon' },
       { id: 5, label: 'Day 5 (12/7 一)', short: 'D5 統一宮×濱城逛街', theme: '市區自由活動：堤岸早午餐 → 統一宮 → 濱城市場＆逛街 → 蛋咖啡＆Marou → FOREST SPA → 法包＆超市＆碎米飯' },
       { id: 6, label: 'Day 6 (12/8 二)', short: 'D6 退房赴大叻', theme: '越式鐵板牛 Bò Né → Tonkin 庭院蛋咖啡 → 12:00 前退房出發前往大叻（12/9–12/12 大叻慢遊）' }
@@ -401,46 +401,64 @@
         url: gmap('Miu Miu Spa 1 4 Chu Manh Trinh District 1 Ho Chi Minh City')
       },
 
-      // Day 3 (12/5 Sat) - Cu Chi Tunnels Morning + Streetwear + Confirmed 17:45 Pizza 4P's + Confirmed 20:00 Win Barbershop
+      // Day 3 (12/5 Sat) - Cu Chi Tunnels (07:30-14:00) + Lunch (A/B) + Streetwear + Confirmed 17:45 Pizza 4P's + Confirmed 20:00 Win Barbershop
       {
         id: 'd3-1', day: 3, order: 1, cat: 'sight', district: '古芝縣 Củ Chi',
         name: '古芝地道（Địa đạo Củ Chi・Bến Đình 區）',
         lat: 11.0613, lng: 106.5281,
-        time: '07:30 出發・上午半日遊（約 13:30 返市區）',
+        time: '07:30–14:00 上午半日遊（約 14:00 返抵市區）',
         hours: '07:00–17:00｜車程約 1.5 小時｜4.5★',
         booking: true,
-        note: '上午古芝地道半日遊（約 12:00 返程、13:30 抵第一郡市區）！參觀越戰地下坑道、竹刺陷阱、鑽體驗地道、吃戰時蒸木薯配花生鹽（可自費實彈射擊）。建議穿深色耐髒輕便服＋布鞋＋防蚊液。',
+        note: '上午古芝地道半日遊（07:30 出發、約 14:00 返抵第一郡市區）！參觀越戰地下坑道、竹刺陷阱、鑽體驗地道、吃戰時蒸木薯配花生鹽（可自費實彈射擊）。建議穿深色耐髒輕便服＋布鞋＋防蚊液。',
         url: gmap('Cu Chi Tunnels Ben Dinh Ho Chi Minh City Vietnam')
       },
       {
-        id: 'd3-2', day: 3, order: 2, cat: 'sight', district: '第一郡 Q1',
+        id: 'd3-2', day: 3, order: 2, cat: 'food', district: '第一郡 Q1',
+        name: 'Propaganda Vietnamese Bistro（午餐二選一 A）',
+        lat: 10.7787, lng: 106.6981,
+        time: '14:05 午餐二選一 A（全天不午休）',
+        hours: '07:30–23:00｜4.4★（4,800+評）',
+        note: '✨ 回市區午餐候選 A（21 Hàn Thuyên）！面對四三〇公園的文青冷氣越式餐酒館，全天營業不午休；生春捲、米線沙拉、鍋巴脆飯清爽好分食，5 人剛剛好不撐胃（留肚子給 17:45 Pizza 4P\'s），吃完走 5 分鐘到 Union Square！',
+        url: gmap('Propaganda Vietnamese Bistro 21 Han Thuyen District 1 Ho Chi Minh City')
+      },
+      {
+        id: 'd3-3', day: 3, order: 3, cat: 'food', district: '第一郡 Q1',
+        name: 'Quán Bụi - Original（午餐二選一 B）',
+        lat: 10.7814, lng: 106.7059,
+        time: '14:05 午餐二選一 B（米其林入選）',
+        hours: '07:00–23:00｜4.3★（4,200+評）',
+        note: '✨ 回市區午餐候選 B（19 Ngô Văn Năm）！米其林入選質感現代越菜，全天營業不午休、冷氣空間寬敞適合 5 人聚餐；可點春捲、烤肉米線、清爽涼拌菜分食，吃完走 6 分鐘即達 Vincom／Union Square 逛潮牌！',
+        url: gmap('Quan Bui Original 19 Ngo Van Nam District 1 Ho Chi Minh City')
+      },
+      {
+        id: 'd3-4', day: 3, order: 4, cat: 'sight', district: '第一郡 Q1',
         name: 'COMPOUND GARMENT（越南前衛潮牌選物）',
         lat: 10.7692, lng: 106.7015,
-        time: '14:00 潮牌掃街第一站',
+        time: '15:05 潮牌掃街第一站',
         hours: '10:00–21:00｜4.5★（430+評）',
-        note: '✨ 口袋名單！從第一郡南端開逛最順，集結 Alcyus、AGOB 等前衛越南本土設計師品牌，中性剪裁、降落傘褲、丹寧工裝與飾品超好挖寶。',
+        note: '✨ 口袋名單！午餐完搭 Grab 5–7 分鐘從第一郡南端開逛最順，集結 Alcyus、AGOB 等前衛越南本土設計師品牌，中性剪裁、降落傘褲、丹寧工裝與飾品超好挖寶（也可視午餐地點先逛 Union Square／Vincom 再繞過來）。',
         url: 'https://maps.app.goo.gl/u9VEFxNFnribyed28?g_st=ac'
       },
       {
-        id: 'd3-3', day: 3, order: 3, cat: 'sight', district: '第一郡 Q1',
+        id: 'd3-5', day: 3, order: 5, cat: 'sight', district: '第一郡 Q1',
         name: 'Rue Miche L\'édition（Union Square B3）',
         lat: 10.7765, lng: 106.7016,
-        time: '15:15 東南亞最大越牌旗艦選物',
+        time: '15:55 東南亞最大越牌旗艦選物',
         hours: '10:00–21:00｜4.9★（830+評）',
         note: '✨ 口袋名單！Union Square 地下 3 樓 4,700+ 平方米美術館級空間，集結 35+ 越南本土品牌，且跟飯後去的 Phùng Khắc Khoan 店品牌完全不重複！',
         url: 'https://maps.app.goo.gl/98u5zbrvzwTif3JV9?g_st=ac'
       },
       {
-        id: 'd3-4', day: 3, order: 4, cat: 'sight', district: '第一郡 Q1',
+        id: 'd3-6', day: 3, order: 6, cat: 'sight', district: '第一郡 Q1',
         name: 'The New Playground（Vincom Center B1・HADES）',
         lat: 10.7778, lng: 106.7023,
-        time: '16:30 飯前逛地下潮牌＆HADES',
+        time: '16:45 飯前逛地下潮牌＆HADES',
         hours: '09:30–22:00（週六）｜4.5★',
         note: '從 Union Square 過馬路走 2 分鐘吹冷氣逛！一次收齊 HADES、Push Push、DirtyCoins 等越南街頭大牌，約 17:25 搭 Grab 5 分鐘赴 4P\'s 晚餐約。',
         url: gmap('Vincom Center Dong Khoi 72 Le Thanh Ton District 1 Ho Chi Minh City')
       },
       {
-        id: 'd3-5', day: 3, order: 5, cat: 'food', district: '第三郡 Q3',
+        id: 'd3-7', day: 3, order: 7, cat: 'food', district: '第三郡 Q3',
         name: 'Pizza 4P\'s（Hai Bà Trưng 店）',
         lat: 10.7833, lng: 106.6972,
         time: '17:45 ✅ 已訂位晚餐',
@@ -450,7 +468,7 @@
         url: 'https://maps.app.goo.gl/J4miHZesKzpjvmzb8?g_st=ac'
       },
       {
-        id: 'd3-6', day: 3, order: 6, cat: 'sight', district: '第一郡 Q1',
+        id: 'd3-8', day: 3, order: 8, cat: 'sight', district: '第一郡 Q1',
         name: 'Rue Miche Boutique（Phùng Khắc Khoan 店）',
         lat: 10.7842, lng: 106.6976,
         time: '19:05 飯後快逛創始潮牌選物',
@@ -459,7 +477,7 @@
         url: 'https://maps.app.goo.gl/Kf1nmuewMR9ZJ5AE9'
       },
       {
-        id: 'd3-7', day: 3, order: 7, cat: 'spa', district: '第一郡 Q1',
+        id: 'd3-9', day: 3, order: 9, cat: 'spa', district: '第一郡 Q1',
         name: 'Win Barbershop | Massage Spa（✅ 已預約）',
         lat: 10.7708, lng: 106.6920,
         time: '20:00 ✅ 已預約皇家越式洗頭',
