@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>胡志明市 6 天美食・咖啡・按摩互動地圖 (12/3–12/8)</title>
+  <meta name="description" content="40 個胡志明市精選美食、精品咖啡、頂級按摩與換匯採買據點互動地圖，含每日順路動線與 Google Maps 導航。" />
+  <meta property="og:title" content="胡志明市 6 天美食・咖啡・按摩互動地圖 (12/3–12/8)" />
+  <meta property="og:description" content="40 個胡志明市精選美食、咖啡、按摩與順遊據點，支援分天檢視路線與一鍵開 Google Maps 導航。" />
+  <meta property="og:type" content="website" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --foreground: #0f172a;
+      --card: #ffffff;
+      --content: #f1f5f9;
+      --border: #e2e8f0;
+      --primary: #ea580c;
+      --primary-foreground: #ffffff;
+      --secondary: #f1f5f9;
+      --secondary-foreground: #334155;
+      --muted-foreground: #64748b;
+      --link: #2563eb;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0b1120;
+        --foreground: #f1f5f9;
+        --card: #111827;
+        --content: #0f172a;
+        --border: #1e293b;
+        --primary: #f97316;
+        --primary-foreground: #ffffff;
+        --secondary: #1e293b;
+        --secondary-foreground: #e2e8f0;
+        --muted-foreground: #94a3b8;
+        --link: #60a5fa;
+      }
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", sans-serif;
+    }
+    .map-canvas { cursor: grab; touch-action: none; }
+    .map-canvas:active { cursor: grabbing; }
+    .pin-group { cursor: pointer; }
+    .pin-group:hover .pin-ring { opacity: 0.45; }
+    @keyframes pulseRing {
+      0% { transform: scale(1); opacity: 0.65; }
+      70% { transform: scale(1.9); opacity: 0; }
+      100% { transform: scale(1.9); opacity: 0; }
+    }
+    .home-pulse { transform-box: fill-box; transform-origin: center; animation: pulseRing 2.2s infinite; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-7xl mx-auto p-3 sm:p-5 space-y-4">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="space-y-1 min-w-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight">胡志明市 6 天吃貨・咖啡・按摩地圖</h1>
+          <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium">12/3（四）– 12/8（二）</span>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)]">
+          住宿基地：<a href="https://maps.app.goo.gl/9gU68JZHn9pGNguWA" target="_blank" rel="noopener" class="text-[var(--link)] underline font-medium">Kiều by KITA（第五郡 927 Trần Hưng Đạo）</a>
+          ・VN571 10:25 抵達 ／ VN570 16:45 返台
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)]">
+          <span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#ef4444"></span> 住宿
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)]">
+          <span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#f97316"></span> 美食
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)]">
+          <span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#b45309"></span> 咖啡
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)]">
+          <span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#10b981"></span> 按摩
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)]">
+          <span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#6366f1"></span> 順遊
+        </span>
+      </div>
+    </header>
+
+    <!-- Day & Category Filter Controls -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2.5">
+      <div id="dayTabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border)]">
+        <div id="catFilters" class="flex flex-wrap items-center gap-1.5"></div>
+        <div id="daySummary" class="text-xs text-[var(--muted-foreground)] font-medium"></div>
+      </div>
+    </section>
+
+    <!-- Main Grid: Map + Detail/List -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+      <!-- Left: Interactive SVG Map -->
+      <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden flex flex-col">
+        <div class="px-3.5 py-2.5 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="text-[var(--muted-foreground)]">滾輪/雙指縮放（放大可拉開密集地標）・拖曳平移・點選看導航</span>
+          <div class="flex items-center gap-1 shrink-0">
+            <button id="toggleLabels" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)]" title="切換顯示所有標籤">顯示店名</button>
+            <span id="zoomBadge" class="px-1.5 text-[var(--muted-foreground)] font-mono">100%</span>
+            <button id="zoomIn" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] font-mono" title="放大">＋</button>
+            <button id="zoomOut" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] font-mono" title="縮小">－</button>
+            <button id="resetView" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)]">重置</button>
+          </div>
+        </div>
+
+        <div class="relative w-full bg-[var(--content)]" style="height: 490px;">
+          <svg id="mapSvg" viewBox="0 0 900 620" class="w-full h-full map-canvas select-none">
+            <defs>
+              <pattern id="gridPat" width="45" height="45" patternUnits="userSpaceOnUse">
+                <path d="M 45 0 L 0 0 0 45" fill="none" stroke="currentColor" stroke-opacity="0.06" stroke-width="1"/>
+              </pattern>
+            </defs>
+            <g id="viewport">
+              <!-- Subtle map grid -->
+              <rect x="-400" y="-400" width="1700" height="1420" fill="url(#gridPat)" />
+
+              <!-- District soft blobs -->
+              <g id="districts"></g>
+
+              <!-- Saigon River & Ben Nghe Canal (real projected coords) -->
+              <g id="waterways"></g>
+
+              <!-- Major roads -->
+              <g id="roads"></g>
+
+              <!-- Route polyline for selected day -->
+              <g id="routeLayer"></g>
+
+              <!-- Place Pins -->
+              <g id="pinsLayer"></g>
+            </g>
+          </svg>
+
+          <!-- Floating Selected Place Preview Bar -->
+          <div id="floatingCard" class="hidden absolute bottom-3 left-3 right-3 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 shadow-lg">
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0 space-y-1">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span id="fcBadge" class="text-xs px-2 py-0.5 rounded-full font-semibold"></span>
+                  <span id="fcDay" class="text-xs text-[var(--muted-foreground)] font-medium"></span>
+                  <span id="fcBooking" class="hidden text-xs px-2 py-0.5 rounded-full font-semibold" style="background:rgba(239,68,68,0.14);color:#ef4444;">建議預約</span>
+                </div>
+                <h3 id="fcTitle" class="font-bold text-sm truncate"></h3>
+                <p id="fcNote" class="text-xs text-[var(--muted-foreground)] leading-relaxed"></p>
+                <p id="fcMeta" class="text-xs text-[var(--muted-foreground)]"></p>
+              </div>
+              <div class="flex flex-col items-end gap-1.5 shrink-0">
+                <button id="fcClose" class="text-xs px-2 py-0.5 rounded hover:bg-[var(--secondary)] text-[var(--muted-foreground)]">✕</button>
+                <a id="fcMapLink" href="#" target="_blank" rel="noopener" class="text-xs px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-medium whitespace-nowrap hover:opacity-90">
+                  Google Maps ↗
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Synchronized Itinerary List -->
+      <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden flex flex-col">
+        <div class="px-4 py-3 border-b border-[var(--border)] flex items-center justify-between gap-2">
+          <h2 id="listHeading" class="font-bold text-sm">完整行程清單</h2>
+          <span id="listCount" class="text-xs text-[var(--muted-foreground)]"></span>
+        </div>
+        <div id="placeList" class="divide-y divide-[var(--border)] max-h-[490px] overflow-y-auto"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const DAY_META = [
+      { id: 0, label: '全部 6 天', short: '全部', theme: '40 個精選美食・精品咖啡・頂級按摩・換匯採買據點（已整合你的 IG 推薦清單 ✨）' },
+      { id: 1, label: 'Day 1 (12/3 四)', short: 'D1 抵達×第一郡', theme: '10:25 抵胡志明 → 錦麗河粉 → 同起街合法換匯 → The Workshop → Miu Miu 按摩 → 濱城美食' },
+      { id: 2, label: 'Day 2 (12/4 五)', short: 'D2 第三郡×海鮮街', theme: '石鍋河粉 → Every Half → IG 4.9★ Đào Liễu 家常菜 → 粉紅教堂 → 黑暗按摩 → 第四郡炒螺' },
+      { id: 3, label: 'Day 3 (12/5 六)', short: 'D3 草田慢活日', theme: '草田 Thảo Điền：旗艦烘豆 → 越法老宅 → IG 美術館潮店 STRESSMAMA → 花園 Spa → Pizza 4P\'s' },
+      { id: 4, label: 'Day 4 (12/6 日)', short: 'D4 老城×米其林一星', theme: '88 年炭火咖啡 → 蛋咖啡 → 26 Lý Tự Trọng（陶藝咖啡＆越共椰奶咖）→ 越式洗頭 → Anan' },
+      { id: 5, label: 'Day 5 (12/7 一)', short: 'D5 堤岸×採買宵夜', theme: '東源雞飯＆天后宮 → Little HaNoi 蛋咖啡＆Marou → Hum Spa → 炒螺 → 超市挖寶＆深夜碎米飯' },
+      { id: 6, label: 'Day 6 (12/8 二)', short: 'D6 鐵板牛×返台', theme: 'IG 爆紅越式鐵板牛 Bò Né Bà Nũi → 最後一杯蛋咖啡 → 外帶法國麵包 → 13:45 出發機場（16:45 VN570）' }
+    ];
+
+    const CAT_STYLE = {
+      home:  { label: '住宿', icon: '🏨', color: '#ef4444', bg: 'rgba(239,68,68,0.14)' },
+      food:  { label: '美食', icon: '🍜', color: '#f97316', bg: 'rgba(249,115,22,0.14)' },
+      cafe:  { label: '咖啡', icon: '☕', color: '#b45309', bg: 'rgba(180,83,9,0.15)' },
+      spa:   { label: '按摩', icon: '💆', color: '#10b981', bg: 'rgba(16,185,129,0.15)' },
+      sight: { label: '順遊', icon: '🏛️', color: '#6366f1', bg: 'rgba(99,102,241,0.14)' }
+    };
+
+    const gmap = (q) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+
+    const PLACES = [
+      // Home Base
+      {
+        id: 'home', day: 0, order: 0, cat: 'home', district: '第五郡 Q5',
+        name: 'Kiều by KITA（住宿基地）',
+        lat: 10.7543, lng: 106.6787,
+        time: '12/3 入住 – 12/8 退房',
+        hours: '927 Trần Hưng Đạo, Q5',
+        note: '位置超神！往東 8 分鐘到第一郡、往西 5 分鐘進第五郡堤岸老城、往南 10 分鐘到第四郡海鮮街。',
+        url: 'https://maps.app.goo.gl/9gU68JZHn9pGNguWA'
+      },
+
+      // Day 1 (12/3 Thu)
+      {
+        id: 'd1-1', day: 1, order: 1, cat: 'food', district: '第五郡 Q5',
+        name: 'Phở Lệ 錦麗河粉（總店）',
+        lat: 10.7547, lng: 106.6736,
+        time: '12:30 午餐',
+        hours: '06:00–24:00｜現金為主',
+        note: '米其林必比登！離住宿步行約 8 分鐘，南越偏甜濃郁牛骨湯頭＋大盤生菜，必點綜合牛河粉（生牛＋牛腩＋牛筋＋牛丸）。',
+        url: gmap('Pho Le 413 Nguyen Trai District 5 Ho Chi Minh City')
+      },
+      {
+        id: 'd1-2', day: 1, order: 2, cat: 'sight', district: '第一郡 Q1',
+        name: 'Eximbank 59 合法換匯（同起街）',
+        lat: 10.7768, lng: 106.7034,
+        time: '14:00 先換越盾',
+        hours: '07:00–22:00｜銀行授權合法代辦處',
+        note: '✨ IG 換錢必看：2026 年越南嚴抓無照銀樓（濱城 Hà Tâm 已停業），改來同起街 135 號 Eximbank 授權櫃檯換錢最安全！步行 3 分即達 The Workshop Coffee。',
+        url: gmap('Quay Thu doi Ngoai te Eximbank 59 135 Dong Khoi District 1 Ho Chi Minh City')
+      },
+      {
+        id: 'd1-3', day: 1, order: 3, cat: 'cafe', district: '第一郡 Q1',
+        name: 'The Workshop Coffee',
+        lat: 10.7755, lng: 106.7042,
+        time: '14:30 下午咖啡',
+        hours: '08:00–20:00｜4.4★',
+        note: '✨ IG 推薦！藏身殖民老樓二樓的西貢第一代精品咖啡先驅，復古寬敞，手沖、虹吸、AeroPress 水準都很高。',
+        url: gmap('The Workshop Coffee 27 Ngo Duc Ke District 1 Ho Chi Minh City')
+      },
+      {
+        id: 'd1-4', day: 1, order: 4, cat: 'sight', district: '第一郡 Q1',
+        name: '咖啡公寓 & 阮惠步行街',
+        lat: 10.7745, lng: 106.7037,
+        time: '16:00 散步',
+        hours: '07:00–22:00（依各店）',
+        note: '就在 The Workshop 轉角，9 層老國宅咖啡與選物聚落（2F 就有 Gốm Sài Gòn 陶藝咖啡分店，樓上也有 % Arabica），傍晚走逛阮惠步行街很舒服。',
+        url: gmap('The Cafe Apartments 42 Nguyen Hue District 1 Ho Chi Minh City')
+      },
+      {
+        id: 'd1-5', day: 1, order: 5, cat: 'spa', district: '第一郡 Q1',
+        name: 'Miu Miu Spa 1',
+        lat: 10.7810, lng: 106.7055,
+        time: '17:30 落地鬆一下',
+        hours: '09:30–23:00（週二公休）｜4.6★',
+        booking: true,
+        note: '胡志明長紅口碑王！可填表精準指定力道與加強部位，熱石、指壓、精油都很穩，按完附薑茶與冰淇淋，務必提前預約。',
+        url: gmap('Miu Miu Spa 1 4 Chu Manh Trinh District 1 Ho Chi Minh City')
+      },
+      {
+        id: 'd1-6', day: 1, order: 6, cat: 'food', district: '第一郡 Q1',
+        name: 'Bếp Mẹ Ỉn（濱城總店）',
+        lat: 10.7726, lng: 106.6976,
+        time: '19:30 晚餐',
+        hours: '10:30–22:30｜4.6★（1.3萬+評）',
+        note: '米其林必比登！濱城市場旁巷內，必點脆皮越式煎餅（Bánh Xèo）、椰子炒飯、香茅烤豬肉串。',
+        url: gmap('Bep Me In 136/9 Le Thanh Ton District 1 Ho Chi Minh City')
+      },
+      {
+        id: 'd1-7', day: 1, order: 7, cat: 'food', district: '第一郡 Q1',
+        name: 'Bánh Mì Huynh Hoa',
+        lat: 10.7707, lng: 106.6924,
+        time: '21:15 外帶宵夜',
+        hours: '06:00–22:00｜約 82,000 VND',
+        note: '✨ IG 踩點清單！西貢傳奇巨無霸法國麵包，厚抹肝醬、奶油與五六層冷肉火腿，酥脆邪惡，建議兩人分食一條剛剛好。',
+        url: gmap('Banh Mi Huynh Hoa 26 Le Thi Rieng District 1 Ho Chi Minh City')
+      },
+
+      // Day 2 (12/4 Fri)
+      {
+        id: 'd2-1', day: 2, order: 1, cat: 'food', district: '第一郡 Q1',
+        name: 'Phở Việt Nam（濱城店）',
+        lat: 10.7717, lng: 106.6956,
+        time: '09:00 早餐',
+        hours: '06:00–03:00｜4.5★',
+        note: '✨ IG 踩點清單＋米其林必比登！招牌是手工現拉河粉＋滾燙石鍋河粉（Phở Thố Đá），自己把生牛肉涮進滾湯裡超鮮甜。',
+        url: gmap('Pho Viet Nam 14 Pham Hong Thai District 1 Ho Chi Minh City')
+      },
+      {
+        id: 'd2-2', day: 2, order: 2, cat: 'cafe', district: '第三郡 Q3',
+        name: 'Every Half Coffee Roasters（Võ Thị Sáu）',
+        lat: 10.7834, lng: 106.6870,
+        time: '10:30 上午咖啡',
+        hours: '07:00–21:30｜4.8★',
+        note: '近年胡志明口碑最強精品烘焙之一！主打越南大叻／得樂單一產區豆，手沖與特色越式奶咖水準極高。',
+        url: gmap('Every Half Coffee Roasters 232/23 Vo Thi Sau District 3 Ho Chi Minh City')
+      },
+      {
+        id: 'd2-3', day: 2, order: 3, cat: 'food', district: '第三郡 Q3',
+        name: 'Đào Liễu（巷弄老宅越南家常菜）',
+        lat: 10.7881, lng: 106.6889,
+        time: '12:00 午餐（IG 4.9★ 私藏）',
+        hours: '10:30–15:00, 17:00–21:00（週一公休）｜4.9★',
+        note: '✨ IG 大推私藏！藏在第三郡 27/27 Huỳnh Tịnh Của 巷內老房子，鍋氣十足、不商業很有家的感覺；可直接報人數請店員配菜，人均僅 10–30 萬 VND！走路 4 分鐘就到粉紅教堂。',
+        url: gmap('Dao Lieu 27/27 Huynh Tinh Cua District 3 Ho Chi Minh City')
+      },
+      {
+        id: 'd2-4', day: 2, order: 4, cat: 'sight', district: '第三郡 Q3',
+        name: '粉紅教堂（新定教堂）',
+        lat: 10.7890, lng: 106.6908,
+        time: '13:30 順遊拍照',
+        hours: '外觀全天可拍（入內依開放時段）',
+        note: '夢幻馬卡龍粉紅外觀，對街咖啡樓上拍照角度最好；旁邊就是 Bánh Xèo 46A，吃得下可順便分食一份煎餅。',
+        url: gmap('Tan Dinh Church 289 Hai Ba Trung District 3 Ho Chi Minh City')
+      },
+      {
+        id: 'd2-5', day: 2, order: 5, cat: 'food', district: '第一郡 Q1',
+        name: 'Bánh Xèo 46A（越式脆皮煎餅・順吃點心）',
+        lat: 10.7905, lng: 106.6915,
+        time: '13:50 點心/備選午餐',
+        hours: '10:00–13:50, 16:00–20:50',
+        note: '粉紅教堂步行 2 分鐘！柴火煎出焦香脆皮的蝦仁豆芽煎餅，跟 Đào Liễu 很近，可擇一吃正餐或分食一份嚐鮮。',
+        url: gmap('Banh Xeo 46A 46A Dinh Cong Trang District 1 Ho Chi Minh City')
+      },
+      {
+        id: 'd2-6', day: 2, order: 6, cat: 'cafe', district: '第一郡 Q1',
+        name: '96B Cafe & Roastery',
+        lat: 10.7902, lng: 106.6962,
+        time: '14:45 職人手沖',
+        hours: '07:30–21:00｜清水模烘豆實驗室',
+        note: '咖啡控必朝聖！自家 Probat 烘焙＋直接貿易越南精品豆，還能點創意季節特調與咖啡試飲組，氣氛沉靜超讚。',
+        url: gmap('96B Cafe & Roastery 96B Phan Ngu Da Kao District 1 Ho Chi Minh City')
+      },
+      {
+        id: 'd2-7', day: 2, order: 7, cat: 'spa', district: '第一郡 Q1',
+        name: 'Noir. Spa in the Dark（黑暗按摩）',
+        lat: 10.7866, lng: 106.6945,
+        time: '16:30 必體驗按摩',
+        hours: '10:00–21:00｜4.6★',
+        booking: true,
+        note: '就在 96B 旁！無光環境由專業視障按摩師施作，關閉視覺後觸覺極致放大，手技與力道評價極高，非常難忘。',
+        url: gmap('Noir. Spa 178B Hai Ba Trung District 1 Ho Chi Minh City')
+      },
+      {
+        id: 'd2-8', day: 2, order: 8, cat: 'food', district: '第四郡 Q4',
+        name: 'Ốc Oanh（第四郡海鮮炒螺街）',
+        lat: 10.7610, lng: 106.7037,
+        time: '19:30 晚餐＆宵夜',
+        hours: '13:00–23:30｜米其林必比登',
+        note: 'Vĩnh Khánh 海鮮一條街霸主！必點鹹蛋黃炒螺（配法國麵包沾醬絕了）、炭烤蒜香奶油扇貝、辣烤大蝦，吃完搭 Grab 10 分鐘回住宿。',
+        url: gmap('Oc Oanh 534 Vinh Khanh District 4 Ho Chi Minh City')
+      },
+
+      // Day 3 (12/5 Sat) - Thao Dien (District 2)
+      {
+        id: 'd3-1', day: 3, order: 1, cat: 'cafe', district: '第二郡 Thảo Điền',
+        name: 'Every Half Roastery（草田旗艦工坊）',
+        lat: 10.8035, lng: 106.7330,
+        time: '10:00 早晨咖啡',
+        hours: '07:00–21:30｜4.7★',
+        note: '可搭捷運 Line 1 到 Thảo Điền 站！一樓有大片玻璃烘豆工坊，推薦試試少見的 Fine Robusta 與 Liberica 精品手沖。',
+        url: gmap('Every Half Roastery Thao Dien 01 Duong So 10 Thao Dien Ho Chi Minh City')
+      },
+      {
+        id: 'd3-2', day: 3, order: 2, cat: 'food', district: '第二郡 Thảo Điền',
+        name: 'Madame Lam（現代越法料理）',
+        lat: 10.8038, lng: 106.7347,
+        time: '12:00 午餐',
+        hours: '07:00–22:00｜4.8★ 米其林入選',
+        booking: true,
+        note: '連續 4 年米其林入選！法式印度支那風格庭園老宅，氣氛滿分，精緻演繹越南南北經典料理，價格合理不貴。',
+        url: gmap('Madame Lam 10 Tran Ngoc Dien Thao Dien Ho Chi Minh City')
+      },
+      {
+        id: 'd3-3', day: 3, order: 3, cat: 'sight', district: '第二郡 Thảo Điền',
+        name: 'STRESSMAMA 旗艦店（& MAMA BARBAR 咖啡）',
+        lat: 10.8058, lng: 106.7366,
+        time: '13:45 美術館級潮牌＆庭院咖啡',
+        hours: '09:00–21:45｜4.9★（260+評）',
+        note: '✨ IG 推薦！2026 草田新開幕獨棟老宅別墅旗艦店（39B Nguyễn Duy Hiệu），一樓大庭院結合 MAMA BARBAR 咖啡酒吧、二樓像藝廊展覽館，離 Madame Lam 與 Mộc Hương Spa 都只要走 3–4 分鐘！',
+        url: gmap('STRESSMAMA 39B Nguyen Duy Hieu Thao Dien Ho Chi Minh City')
+      },
+      {
+        id: 'd3-4', day: 3, order: 4, cat: 'cafe', district: '平盛郡 / 草田周邊',
+        name: 'Bosgaurus Coffee Roasters（選訪）',
+        lat: 10.7897, lng: 106.7186,
+        time: '15:15 午後精品咖啡（選訪）',
+        hours: '07:00–19:00｜4.5★',
+        note: '越南精品咖啡教父級品牌；若想全程待在草田慢逛 STRESSMAMA 與 Xuân Thủy 選物街，這站也可自由略過不趕路。',
+        url: gmap('Bosgaurus Coffee Roasters Saigon Pearl Ho Chi Minh City')
+      },
+      {
+        id: 'd3-5', day: 3, order: 5, cat: 'spa', district: '第二郡 Thảo Điền',
+        name: 'Mộc Hương Wellness Thảo Điền',
+        lat: 10.8045, lng: 106.7355,
+        time: '16:30 花園別墅 Spa',
+        hours: '09:00–22:00｜4.6★（1,200+評）',
+        booking: true,
+        note: '草田區最夢幻的綠意庭園獨棟別墅 Spa！伴隨鳥鳴與天然草本香氣，推草藥熱敷＋芳療全身按摩，度假感爆棚。',
+        url: gmap('Moc Huong Wellness Thao Dien 61 Xuan Thuy Ho Chi Minh City')
+      },
+      {
+        id: 'd3-6', day: 3, order: 6, cat: 'food', district: '第二郡 Thảo Điền',
+        name: 'Pizza 4P\'s（Trần Ngọc Diện 店）',
+        lat: 10.8044, lng: 106.7368,
+        time: '19:00 必吃晚餐',
+        hours: '11:00–23:00｜4.9★（3,000+評）',
+        booking: true,
+        note: '✨ IG 踩點清單！越南現象級日義窯烤披薩，必點自製鮮奶 Burrata 帕瑪火腿披薩（可雙拼）＋蟹肉番茄奶油義大利麵，務必提前官網訂位！',
+        url: gmap('Pizza 4Ps Tran Ngoc Dien 44 Tran Ngoc Dien Ho Chi Minh City')
+      },
+
+      // Day 4 (12/6 Sun)
+      {
+        id: 'd4-1', day: 4, order: 1, cat: 'cafe', district: '第三郡 Q3',
+        name: 'Cheo Leo Cafe（88 年炭火絲襪咖啡）',
+        lat: 10.7706, lng: 106.6788,
+        time: '08:30 老派西貢晨咖',
+        hours: '06:00–18:00（週一公休）｜4.4★',
+        note: '1938 年開業至今、離住宿僅 7 分鐘！巷弄內用陶壺與炭火慢煮布袋濾網咖啡，必喝招牌冰咖啡或 Bạc Xỉu（煉乳奶咖）。',
+        url: gmap('Cheo Leo Cafe 109/36 Nguyen Thien Thuat District 3 Ho Chi Minh City')
+      },
+      {
+        id: 'd4-2', day: 4, order: 2, cat: 'food', district: '第一郡 Q1',
+        name: 'Xôi Gà Number One（雞絲油飯）',
+        lat: 10.7731, lng: 106.6989,
+        time: '10:30 早午餐',
+        hours: '06:30–20:30｜4.5★ 米其林必比登',
+        note: '米其林必比登街頭神店！油亮Q彈糯米飯鋪滿撕雞肉、油蔥酥與濃郁肝醬，份量精巧留肚子喝咖啡。',
+        url: gmap('Xoi Ga Number One 15 Nguyen Trung Truc District 1 Ho Chi Minh City')
+      },
+      {
+        id: 'd4-3', day: 4, order: 3, cat: 'cafe', district: '第一郡 Q1',
+        name: 'Tonkin Specialty Coffee（蛋咖啡）',
+        lat: 10.7726, lng: 106.6968,
+        time: '11:30 必喝蛋咖啡',
+        hours: '08:00–21:00｜4.8★（4,800+評）',
+        note: '西貢蛋咖啡天花板！上層蛋奶泡像烤布蕾般香濃完全不腥，招牌「蛋咖啡」與「鹹咖啡（Cà Phê Muối）」必點。',
+        url: gmap('Tonkin Specialty Coffee 91 Ly Tu Trong District 1 Ho Chi Minh City')
+      },
+      {
+        id: 'd4-4', day: 4, order: 4, cat: 'cafe', district: '第一郡 Q1',
+        name: '26 Lý Tự Trọng 老宅：Gốm Sài Gòn 陶藝咖啡 & Cộng Cà Phê',
+        lat: 10.7773, lng: 106.7023,
+        time: '12:45 IG 雙店一次踩點',
+        hours: 'Cộng 07:00–22:30｜Gốm 08:00–18:00',
+        note: '✨ IG 踩點兩大名店藏在同一棟法式老公寓 26 Lý Tự Trọng！二樓 Gốm Sài Gòn（4.7★）邊喝咖啡邊賞手工陶藝，同棟就能喝 Cộng Cà Phê 招牌椰奶咖啡冰沙！',
+        url: gmap('Gom Sai Gon 26 Ly Tu Trong District 1 Ho Chi Minh City')
+      },
+      {
+        id: 'd4-5', day: 4, order: 5, cat: 'sight', district: '第一郡 Q1',
+        name: '西貢中央郵局 & 阮文平書街',
+        lat: 10.7798, lng: 106.7000,
+        time: '14:00 殖民老街散步',
+        hours: '郵局 07:30–18:00｜書街 08:00–21:00',
+        note: '從 26 Lý Tự Trọng 走路 4 分鐘即達！百年黃牆拱頂法式郵局，旁邊林蔭書街有很多獨立小書攤，散步超愜意。',
+        url: gmap('Saigon Central Post Office 2 Cong xa Paris District 1 Ho Chi Minh City')
+      },
+      {
+        id: 'd4-6', day: 4, order: 6, cat: 'spa', district: '第一郡 Q1',
+        name: 'Mộc Kim Spa & Beauty（越式洗頭＋頭療）',
+        lat: 10.7854, lng: 106.7014,
+        time: '15:15 越式洗頭體驗',
+        hours: '08:30–21:30｜4.9★（3,400+評）',
+        booking: true,
+        note: '胡志明人氣極高的質感頭療 Spa！結合草藥湯洗頭、水循環SPA、臉部清潔與肩頸撥筋，洗完神清氣爽準備吃大餐。',
+        url: gmap('Moc Kim Spa 12L Nguyen Thi Minh Khai District 1 Ho Chi Minh City')
+      },
+      {
+        id: 'd4-7', day: 4, order: 7, cat: 'food', district: '第一郡 Q1',
+        name: 'Anan Saigon（米其林一星）',
+        lat: 10.7706, lng: 106.7024,
+        time: '18:30 星級晚餐＆酒吧',
+        hours: '17:00–23:00（週一公休）｜米其林一星',
+        booking: true,
+        note: '藏身老菜市場裡的胡志明米其林一星！把河粉、法國麵包、煎餅變成現代創意料理；飯後可上樓去 Nhau Nhau 喝一杯。務必提前訂位！',
+        url: gmap('Anan Saigon 89 Ton That Dam District 1 Ho Chi Minh City')
+      },
+
+      // Day 5 (12/7 Mon) - District 5 Cho Lon + Relaxation + Supermarket + Late-night Com Tam
+      {
+        id: 'd5-1', day: 5, order: 1, cat: 'food', district: '第五郡 Q5',
+        name: 'Cơm Gà Đông Nguyên（東源雞飯）',
+        lat: 10.7536, lng: 106.6632,
+        time: '10:30 早午餐',
+        hours: '09:00–20:30｜第五郡傳奇老店',
+        note: '離住宿車程 5 分鐘！堤岸華人區超強老字號，招牌白斬走地雞皮脆肉彈、雞油飯粒粒分明，必搭一盅藥膳燉湯。',
+        url: gmap('Com Ga Dong Nguyen 801 Nguyen Trai District 5 Ho Chi Minh City')
+      },
+      {
+        id: 'd5-2', day: 5, order: 2, cat: 'sight', district: '第五郡 Q5',
+        name: '天后宮（穗城會館）',
+        lat: 10.7534, lng: 106.6612,
+        time: '11:45 老城散步',
+        hours: '06:00–17:30｜免費參觀',
+        note: '就在東源雞飯旁走路 2 分鐘！超過 250 年歷史的廣東華人古廟，屋頂懸掛整片螺旋大盤香極具攝影張力。',
+        url: gmap('Thien Hau Temple 710 Nguyen Trai District 5 Ho Chi Minh City')
+      },
+      {
+        id: 'd5-3', day: 5, order: 3, cat: 'food', district: '第五郡 Q5',
+        name: 'Chè Hà Ký（何記糖水）',
+        lat: 10.7525, lng: 106.6596,
+        time: '12:30 消暑甜點',
+        hours: '10:00–22:30｜4.1★（1,600+評）',
+        note: '堤岸 30 年古早味港越糖水舖！必點香濃黑芝麻糊、清補涼、銀耳蓮子或龜苓膏，一碗只要台幣 30～50 元。',
+        url: gmap('Che Ha Ky 138 Chau Van Liem District 5 Ho Chi Minh City')
+      },
+      {
+        id: 'd5-4', day: 5, order: 4, cat: 'cafe', district: '第一郡 Q1',
+        name: 'Little HaNoi Egg Coffee（Ký Con 店）',
+        lat: 10.7685, lng: 106.6976,
+        time: '14:00 河內蛋咖啡',
+        hours: '07:00–21:30｜4.8★（1,500+評）',
+        note: '✨ IG 踩點清單！藏在 Ký Con 街巷內的老派河內風咖啡館，招牌濃厚蛋咖啡＋芒果吐司人氣超高，走路 2 分鐘即達下站 Marou 巧克力！',
+        url: gmap('Little HaNoi Egg Coffee 167 Ky Con District 1 Ho Chi Minh City')
+      },
+      {
+        id: 'd5-5', day: 5, order: 5, cat: 'cafe', district: '第一郡 Q1',
+        name: 'Maison Marou Flagship Saigon',
+        lat: 10.7689, lng: 106.6987,
+        time: '15:00 國寶可可＆伴手禮',
+        hours: '09:00–22:00｜越南單一產區巧克力',
+        note: '享譽全球的越南 Bean-to-Bar 巧克力工坊！內用喝濃郁冰可可＋巧克力塔，順便掃高顏值伴手禮。',
+        url: gmap('Maison Marou Flagship Saigon 169 Calmette District 1 Ho Chi Minh City')
+      },
+      {
+        id: 'd5-6', day: 5, order: 6, cat: 'spa', district: '第一郡 Q1',
+        name: 'Hum Spa（禪意療癒按摩）',
+        lat: 10.7712, lng: 106.6908,
+        time: '16:45 終極放鬆',
+        hours: '10:00–22:00｜4.7★（970+評）',
+        booking: true,
+        note: '東方禪意靜謐空間，結合溫熱草藥包、頌缽放鬆與深層經絡按摩，口碑超穩；按完去旁邊炒螺或超市都超近！',
+        url: gmap('Hum Spa 114 Le Thi Rieng District 1 Ho Chi Minh City')
+      },
+      {
+        id: 'd5-7', day: 5, order: 7, cat: 'food', district: '第一郡 Q1',
+        name: 'Ốc Đào（巷弄人氣炒螺海鮮）',
+        lat: 10.7647, lng: 106.6873,
+        time: '19:00 晚餐',
+        hours: '10:30–22:30｜在地人私藏',
+        note: '在住宿與第一郡交界的 Nguyễn Trãi 巷內，奶油玉米炒螺、香茅蛤蜊超下酒。',
+        url: gmap('Oc Dao 212B/D48 Nguyen Trai District 1 Ho Chi Minh City')
+      },
+      {
+        id: 'd5-8', day: 5, order: 8, cat: 'sight', district: '第一郡 Q1',
+        name: 'Co.opmart Cống Quỳnh（在地超市挖寶）',
+        lat: 10.7652, lng: 106.6852,
+        time: '20:30 伴手禮大採購',
+        hours: '07:30–22:00｜離住宿僅 4 分鐘',
+        note: '✨ IG 超市挖寶排這！離飯店超近的大型本土超市，價格透明，一次掃齊帶皮鹽烤腰果、河粉泡麵、酸辣蝦鹽、越南咖啡與椰子餅乾！',
+        url: gmap('Co.opmart Cong Quynh 189C Cong Quynh District 1 Ho Chi Minh City')
+      },
+      {
+        id: 'd5-9', day: 5, order: 9, cat: 'food', district: '第一郡 Q1',
+        name: 'Cơm Tấm Đề Thám（范五老街巷弄深夜碎米飯）',
+        lat: 10.7681, lng: 106.6932,
+        time: '22:00 宵夜備選',
+        hours: '營業至深夜 / 24H｜269 Đề Thám 巷口',
+        note: '✨ IG 范五老街巷弄碎米飯！炸得油亮焦香的蜜汁五花肉與厚切排骨淋魚露，離飯店車程 5 分鐘，宵夜嘴饞衝這盤超爽！',
+        url: gmap('Com Tam De Tham 269 De Tham District 1 Ho Chi Minh City')
+      },
+
+      // Day 6 (12/8 Tue) - Departure 16:45
+      {
+        id: 'd6-1', day: 6, order: 1, cat: 'food', district: '第一郡 Q1',
+        name: 'Bò Né Bà Nũi（越式鐵板牛早餐）',
+        lat: 10.7694, lng: 106.6979,
+        time: '09:30 必吃鐵板牛早餐',
+        hours: '07:20–22:00｜4.2★（2,000+評）',
+        note: '✨ IG 爆紅早餐！滋滋作響的鐵板嫩牛肉＋太陽蛋＋肝醬火腿，配酥脆法國麵包沾醬超香（點招牌綜合 Bò Thập Cẩm 約 83,000 VND，只收現金，口味偏油香很過癮）。離 Day 5 Marou 也只有 1 分鐘步程！',
+        url: gmap('Bo Ne Ba Nui 94 Nguyen Thai Binh District 1 Ho Chi Minh City')
+      },
+      {
+        id: 'd6-2', day: 6, order: 2, cat: 'cafe', district: '第一郡 Q1',
+        name: 'Tonkin Garden Egg Coffee',
+        lat: 10.7664, lng: 106.6939,
+        time: '10:45 返台前最後一杯咖啡',
+        hours: '07:30–22:00｜4.9★（3,800+評）',
+        note: '從鐵板牛走路 5 分鐘就到！在庭院老屋喝返台前最後一杯蛋咖啡剛好解膩。',
+        url: gmap('Tonkin Garden Egg Coffee 135/50 Tran Hung Dao District 1 Ho Chi Minh City')
+      },
+      {
+        id: 'd6-3', day: 6, order: 3, cat: 'food', district: '第一郡 Q1',
+        name: 'Bánh Mì Bà Huynh（Madam Win）',
+        lat: 10.7652, lng: 106.6878,
+        time: '12:15 順路外帶上飛機/候機吃',
+        hours: '06:00–22:00｜4.5★（3,700+評）',
+        note: '回飯店順路！離住宿僅 4 分鐘，出自 Huynh Hoa 同源風味、料爆多又酥脆，外帶去機場候機吃剛剛好，13:45 從 Kiều by KITA 搭 Grab 赴機場（16:45 VN570）。',
+        url: gmap('Banh Mi Ba Huynh 197A Nguyen Trai District 1 Ho Chi Minh City')
+      }
+    ];
+
+    // Map Projection (Ho Chi Minh City bounds)
+    const BOUNDS = { minLat: 10.744, maxLat: 10.814, minLng: 106.650, maxLng: 106.748 };
+    const W = 900, H = 620, PAD = 48;
+    function project(lat, lng) {
+      const x = PAD + ((lng - BOUNDS.minLng) / (BOUNDS.maxLng - BOUNDS.minLng)) * (W - PAD * 2);
+      const y = H - PAD - ((lat - BOUNDS.minLat) / (BOUNDS.maxLat - BOUNDS.minLat)) * (H - PAD * 2);
+      return [x, y];
+    }
+
+    function ptsToPath(coords, close = false) {
+      return coords.map((c, i) => {
+        const [x, y] = project(c[0], c[1]);
+        return `${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`;
+      }).join(' ') + (close ? ' Z' : '');
+    }
+
+    // State
+    let activeDay = 0;
+    let activeCat = 'all';
+    let selectedId = 'home';
+    let showAllLabels = false;
+    let scale = 1, tx = 0, ty = 0;
+    const MIN_SCALE = 0.8, MAX_SCALE = 7.0;
+
+    function shortLabel(name) {
+      return name.length > 15 ? name.slice(0, 14) + '…' : name;
+    }
+
+    function measureLabelWidth(str) {
+      let w = 0;
+      for (const ch of str) {
+        w += /[\u3000-\u9fff\uff00-\uffef]/.test(ch) ? 12.2 : 7.0;
+      }
+      return Math.max(54, Math.ceil(w + 18));
+    }
+
+    // Draw base geography
+    function drawBaseMap() {
+      const dLayer = document.getElementById('districts');
+      const wLayer = document.getElementById('waterways');
+      const rLayer = document.getElementById('roads');
+
+      // District subtle zone ellipses
+      const zones = [
+        { name: '第五郡・堤岸 Chợ Lớn（住宿區）', lat: 10.754, lng: 106.669, rx: 118, ry: 54, color: '#ef4444' },
+        { name: '第一郡・市中心 D1', lat: 10.775, lng: 106.698, rx: 115, ry: 85, color: '#f97316' },
+        { name: '第三郡・老宅咖啡區 D3', lat: 10.781, lng: 106.684, rx: 85, ry: 68, color: '#b45309' },
+        { name: '第四郡・海鮮街 D4', lat: 10.761, lng: 106.704, rx: 68, ry: 34, color: '#eab308' },
+        { name: '第二郡・草田 Thảo Điền', lat: 10.804, lng: 106.735, rx: 95, ry: 55, color: '#10b981' }
+      ];
+      dLayer.innerHTML = zones.map(z => {
+        const [cx, cy] = project(z.lat, z.lng);
+        const ly = cy - z.ry + 18;
+        return `
+          <ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="${z.rx}" ry="${z.ry}" fill="${z.color}" fill-opacity="0.07" stroke="${z.color}" stroke-opacity="0.24" stroke-dasharray="5 5" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+          <g class="map-label district-label" data-x="${cx.toFixed(1)}" data-y="${ly.toFixed(1)}" transform="translate(${cx.toFixed(1)}, ${ly.toFixed(1)})">
+            <text x="0" y="0" text-anchor="middle" font-size="12" font-weight="600" fill="var(--muted-foreground)" opacity="0.88">${z.name}</text>
+          </g>
+        `;
+      }).join('');
+
+      // Saigon River (curving around Thao Dien & D1)
+      const saigonRiver = [
+        [10.816, 106.716], [10.812, 106.726], [10.810, 106.739], [10.804, 106.745],
+        [10.797, 106.735], [10.793, 106.724], [10.786, 106.718], [10.777, 106.708],
+        [10.768, 106.708], [10.758, 106.714], [10.745, 106.722]
+      ];
+      // Ben Nghe / Tau Hu Canal (separates D1/D5 from D4/D8)
+      const canal = [
+        [10.768, 106.707], [10.764, 106.697], [10.757, 106.688], [10.750, 106.678],
+        [10.748, 106.665], [10.747, 106.652]
+      ];
+      // Nhieu Loc Canal (north of D1/D3)
+      const northCanal = [
+        [10.790, 106.716], [10.792, 106.701], [10.793, 106.688], [10.789, 106.675]
+      ];
+
+      const [rx, ry] = project(10.779, 106.715);
+      wLayer.innerHTML = `
+        <path d="${ptsToPath(saigonRiver)}" fill="none" stroke="#38bdf8" stroke-opacity="0.28" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="${ptsToPath(canal)}" fill="none" stroke="#38bdf8" stroke-opacity="0.22" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="${ptsToPath(northCanal)}" fill="none" stroke="#38bdf8" stroke-opacity="0.18" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <g class="map-label" data-x="${rx.toFixed(1)}" data-y="${ry.toFixed(1)}" transform="translate(${rx.toFixed(1)}, ${ry.toFixed(1)})">
+          <text x="0" y="0" font-size="12" fill="#0284c7" opacity="0.78" font-weight="600">西貢河 Sông Sài Gòn</text>
+        </g>
+      `;
+
+      // Major corridors (Tran Hung Dao, Nguyen Trai, Hai Ba Trung, Vo Nguyen Giap/Metro L1)
+      const roads = [
+        { pts: [[10.751, 106.656], [10.7543, 106.6787], [10.766, 106.694], [10.771, 106.698]] },
+        { pts: [[10.753, 106.659], [10.755, 106.674], [10.766, 106.688], [10.771, 106.693]] },
+        { pts: [[10.775, 106.704], [10.786, 106.695], [10.792, 106.689]] },
+        { pts: [[10.772, 106.698], [10.784, 106.710], [10.798, 106.727], [10.803, 106.737]], dashed: true, metro: true }
+      ];
+      const [mx, my] = project(10.797, 106.723);
+      const [ax, ay] = project(10.811, 106.663);
+      rLayer.innerHTML = roads.map(r => `
+        <path d="${ptsToPath(r.pts)}" fill="none"
+          stroke="${r.metro ? '#3b82f6' : 'var(--muted-foreground)'}"
+          stroke-opacity="${r.metro ? '0.38' : '0.20'}"
+          stroke-width="${r.metro ? '2.5' : '1.6'}"
+          vector-effect="non-scaling-stroke"
+          ${r.dashed ? 'stroke-dasharray="6 4"' : ''}
+          stroke-linecap="round"/>
+      `).join('') + `
+        <g class="map-label" data-x="${(mx - 18).toFixed(1)}" data-y="${(my - 6).toFixed(1)}" transform="translate(${(mx - 18).toFixed(1)}, ${(my - 6).toFixed(1)})">
+          <text x="0" y="0" font-size="12" fill="#3b82f6" opacity="0.82" font-weight="600">🚇 捷運 Line 1</text>
+        </g>
+        <g class="map-label" data-x="${ax.toFixed(1)}" data-y="${ay.toFixed(1)}" transform="translate(${ax.toFixed(1)}, ${ay.toFixed(1)})">
+          <rect x="-62" y="-12" width="124" height="22" rx="11" fill="var(--card)" stroke="var(--border)" />
+          <text x="0" y="3" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">↖ 往新山一機場 SGN</text>
+        </g>
+      `;
+    }
+
+    function getFilteredPlaces() {
+      return PLACES.filter(p => {
+        if (p.cat === 'home') return true;
+        const dayOk = activeDay === 0 || p.day === activeDay;
+        const catOk = activeCat === 'all' || p.cat === activeCat;
+        return dayOk && catOk;
+      });
+    }
+
+    function renderControls() {
+      document.getElementById('dayTabs').innerHTML = DAY_META.map(d => {
+        const active = d.id === activeDay;
+        return `<button data-day="${d.id}" class="px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors ${
+          active
+            ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
+            : 'bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-80'
+        }">${d.short}</button>`;
+      }).join('');
+
+      const cats = [
+        { id: 'all', label: '全部類型' },
+        { id: 'food', label: '🍜 美食' },
+        { id: 'cafe', label: '☕ 咖啡' },
+        { id: 'spa', label: '💆 按摩 Spa' },
+        { id: 'sight', label: '🏛️ 順遊' }
+      ];
+      document.getElementById('catFilters').innerHTML = cats.map(c => {
+        const active = c.id === activeCat;
+        return `<button data-cat="${c.id}" class="px-2.5 py-1 rounded-md text-xs font-medium border transition-colors ${
+          active
+            ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]'
+            : 'border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:bg-[var(--secondary)]'
+        }">${c.label}</button>`;
+      }).join('');
+
+      const meta = DAY_META.find(d => d.id === activeDay);
+      document.getElementById('daySummary').textContent = meta.theme;
+
+      const lblBtn = document.getElementById('toggleLabels');
+      lblBtn.textContent = showAllLabels ? '隱藏店名' : '顯示店名';
+      lblBtn.className = `px-2 py-1 rounded border text-xs transition-colors ${
+        showAllLabels
+          ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]'
+          : 'border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)]'
+      }`;
+
+      document.querySelectorAll('#dayTabs button').forEach(btn => {
+        btn.onclick = () => {
+          activeDay = Number(btn.dataset.day);
+          selectedId = null;
+          document.getElementById('floatingCard').classList.add('hidden');
+          renderAll();
+          fitToActive();
+        };
+      });
+      document.querySelectorAll('#catFilters button').forEach(btn => {
+        btn.onclick = () => {
+          activeCat = btn.dataset.cat;
+          renderAll();
+        };
+      });
+    }
+
+    function renderMapPinsAndRoutes() {
+      const list = getFilteredPlaces();
+      const routeLayer = document.getElementById('routeLayer');
+      const pinsLayer = document.getElementById('pinsLayer');
+
+      // Route polyline when a specific day is selected
+      if (activeDay > 0) {
+        const home = PLACES.find(p => p.id === 'home');
+        const dayStops = PLACES.filter(p => p.day === activeDay).sort((a, b) => a.order - b.order);
+        const routeCoords = [home, ...dayStops].map(p => [p.lat, p.lng]);
+        routeLayer.innerHTML = `
+          <path d="${ptsToPath(routeCoords)}" fill="none" stroke="var(--primary)" stroke-width="2.2" vector-effect="non-scaling-stroke" stroke-dasharray="7 5" stroke-opacity="0.72" stroke-linecap="round" stroke-linejoin="round"/>
+        `;
+      } else {
+        routeLayer.innerHTML = '';
+      }
+
+      // Draw pins (selected pin last so it's on top)
+      const ordered = [...list].sort((a, b) => (a.id === selectedId ? 1 : b.id === selectedId ? -1 : a.cat === 'home' ? 1 : 0));
+      const inv = (1 / scale).toFixed(4);
+      const revealByZoom = showAllLabels || activeDay > 0 || scale >= 2.2;
+
+      pinsLayer.innerHTML = ordered.map(p => {
+        const [x, y] = project(p.lat, p.lng);
+        const st = CAT_STYLE[p.cat];
+        const isSel = p.id === selectedId;
+        const isHome = p.cat === 'home';
+        const r = isHome ? 13 : (isSel ? 12 : 9.5);
+        const badgeText = isHome ? '宿' : (activeDay > 0 ? String(p.order) : `D${p.day}`);
+        const labelStr = shortLabel(p.name);
+        const labelW = measureLabelWidth(labelStr);
+        const showLbl = isSel || isHome || revealByZoom;
+        return `
+          <g class="pin-group" data-id="${p.id}" data-x="${x.toFixed(1)}" data-y="${y.toFixed(1)}" transform="translate(${x.toFixed(1)}, ${y.toFixed(1)}) scale(${inv})">
+            ${isHome ? `<circle class="home-pulse" r="14" fill="${st.color}" opacity="0.35" />` : ''}
+            <circle class="pin-ring" r="${r + 6}" fill="${st.color}" opacity="${isSel ? '0.32' : '0'}" />
+            <circle r="${r}" fill="${st.color}" stroke="#ffffff" stroke-width="${isSel ? '2.8' : '2'}" />
+            <text y="3.8" text-anchor="middle" font-size="${isHome ? '11.5' : '10.5'}" font-weight="700" fill="#ffffff">${badgeText}</text>
+            <g class="pin-label" data-always="${isSel || isHome ? '1' : '0'}" style="display:${showLbl ? 'inline' : 'none'}" transform="translate(0, ${-r - 8})">
+              <rect x="${(-labelW / 2).toFixed(1)}" y="-14" width="${labelW}" height="20" rx="6" fill="var(--card)" stroke="${isSel ? st.color : 'var(--border)'}" stroke-width="${isSel ? '1.6' : '1'}" opacity="0.95"/>
+              <text y="0" text-anchor="middle" font-size="11.5" font-weight="${isSel || isHome ? '700' : '500'}" fill="var(--foreground)">${labelStr}</text>
+            </g>
+          </g>
+        `;
+      }).join('');
+
+      pinsLayer.querySelectorAll('.pin-group').forEach(g => {
+        g.onclick = (e) => {
+          e.stopPropagation();
+          selectPlace(g.dataset.id, true);
+        };
+      });
+    }
+
+    function renderList() {
+      const list = getFilteredPlaces();
+      const heading = DAY_META.find(d => d.id === activeDay).label;
+      document.getElementById('listHeading').textContent = heading;
+      const nonHomeCount = list.filter(p => p.cat !== 'home').length;
+      document.getElementById('listCount').textContent = `共 ${nonHomeCount} 個據點`;
+
+      const container = document.getElementById('placeList');
+      container.innerHTML = list.map(p => {
+        const st = CAT_STYLE[p.cat];
+        const isSel = p.id === selectedId;
+        const dayTag = p.cat === 'home' ? '住宿基地' : `Day ${p.day}・#${p.order}`;
+        return `
+          <div data-card="${p.id}" class="p-3.5 transition-colors cursor-pointer ${isSel ? 'bg-[var(--secondary)]' : 'hover:bg-[var(--secondary)]/50'}">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0 space-y-1">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-xs px-2 py-0.5 rounded-full font-semibold" style="background:${st.bg};color:${st.color};">${st.icon} ${st.label}</span>
+                  <span class="text-xs font-medium text-[var(--muted-foreground)]">${dayTag}</span>
+                  <span class="text-xs text-[var(--muted-foreground)]">· ${p.district}</span>
+                  ${p.booking ? `<span class="text-xs px-1.5 py-0.5 rounded font-semibold" style="background:rgba(239,68,68,0.14);color:#ef4444;">建議預約</span>` : ''}
+                </div>
+                <div class="font-bold text-sm leading-snug">${p.name}</div>
+                <div class="text-xs text-[var(--muted-foreground)]">${p.time} ｜ ${p.hours}</div>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${p.note}</p>
+              </div>
+              <a href="${p.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="shrink-0 text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] font-medium transition-colors">
+                地圖 ↗
+              </a>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('[data-card]').forEach(el => {
+        el.onclick = () => selectPlace(el.dataset.card, false);
+      });
+    }
+
+    function selectPlace(id, scrollList) {
+      selectedId = id;
+      const p = PLACES.find(item => item.id === id);
+      if (!p) return;
+      const st = CAT_STYLE[p.cat];
+
+      const fc = document.getElementById('floatingCard');
+      fc.classList.remove('hidden');
+      const badge = document.getElementById('fcBadge');
+      badge.textContent = `${st.icon} ${st.label}`;
+      badge.style.background = st.bg;
+      badge.style.color = st.color;
+
+      document.getElementById('fcDay').textContent = p.cat === 'home' ? '住宿基地・第五郡' : `Day ${p.day}・${p.time}・${p.district}`;
+      document.getElementById('fcBooking').classList.toggle('hidden', !p.booking);
+      document.getElementById('fcTitle').textContent = p.name;
+      document.getElementById('fcNote').textContent = p.note;
+      document.getElementById('fcMeta').textContent = `營業時間 / 資訊：${p.hours}`;
+      document.getElementById('fcMapLink').href = p.url;
+
+      renderMapPinsAndRoutes();
+      renderList();
+
+      if (scrollList) {
+        const card = document.querySelector(`[data-card="${id}"]`);
+        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function applyTransform() {
+      document.getElementById('viewport').setAttribute('transform', `translate(${tx.toFixed(1)}, ${ty.toFixed(1)}) scale(${scale.toFixed(4)})`);
+      const inv = (1 / scale).toFixed(4);
+      const revealByZoom = showAllLabels || activeDay > 0 || scale >= 2.2;
+
+      // Counter-scale every pin and map text label so they stay crisp & constant screen size (Google Maps style)
+      document.querySelectorAll('.pin-group').forEach(g => {
+        g.setAttribute('transform', `translate(${g.dataset.x}, ${g.dataset.y}) scale(${inv})`);
+        const lbl = g.querySelector('.pin-label');
+        if (lbl) {
+          lbl.style.display = (lbl.dataset.always === '1' || revealByZoom) ? 'inline' : 'none';
+        }
+      });
+      document.querySelectorAll('.map-label').forEach(g => {
+        g.setAttribute('transform', `translate(${g.dataset.x}, ${g.dataset.y}) scale(${inv})`);
+        if (g.classList.contains('district-label')) {
+          g.style.opacity = scale > 3.2 ? '0.35' : '1';
+        }
+      });
+
+      document.getElementById('zoomBadge').textContent = `${Math.round(scale * 100)}%`;
+    }
+
+    function fitToActive() {
+      if (activeDay === 0) {
+        scale = 1; tx = 0; ty = 0; applyTransform(); return;
+      }
+      const list = getFilteredPlaces();
+      const pts = list.map(p => project(p.lat, p.lng));
+      const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+      const minX = Math.min(...xs), maxX = Math.max(...xs);
+      const minY = Math.min(...ys), maxY = Math.max(...ys);
+      const bw = Math.max(maxX - minX, 140) + 140;
+      const bh = Math.max(maxY - minY, 110) + 140;
+      scale = Math.min(3.0, Math.max(1, Math.min(W / bw, H / bh)));
+      const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
+      tx = W / 2 - cx * scale;
+      ty = H / 2 - cy * scale;
+      applyTransform();
+    }
+
+    // Pan & Zoom interactions (mouse, wheel, and 2-finger touch pinch)
+    const svg = document.getElementById('mapSvg');
+    const pointers = new Map();
+    let dragBaseTx = 0, dragBaseTy = 0, dragStartClientX = 0, dragStartClientY = 0;
+    let pinchStartDist = 0, pinchStartScale = 1, pinchMidSvgX = 0, pinchMidSvgY = 0, pinchStartTx = 0, pinchStartTy = 0;
+
+    function clientToSvg(clientX, clientY) {
+      const rect = svg.getBoundingClientRect();
+      return [
+        ((clientX - rect.left) / rect.width) * W,
+        ((clientY - rect.top) / rect.height) * H
+      ];
+    }
+
+    svg.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('.pin-group')) return;
+      svg.setPointerCapture(e.pointerId);
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+      if (pointers.size === 1) {
+        dragStartClientX = e.clientX;
+        dragStartClientY = e.clientY;
+        dragBaseTx = tx;
+        dragBaseTy = ty;
+      } else if (pointers.size === 2) {
+        const [p1, p2] = [...pointers.values()];
+        pinchStartDist = Math.hypot(p2.x - p1.x, p2.y - p1.y);
+        pinchStartScale = scale;
+        pinchStartTx = tx;
+        pinchStartTy = ty;
+        const [mx, my] = clientToSvg((p1.x + p2.x) / 2, (p1.y + p2.y) / 2);
+        pinchMidSvgX = mx;
+        pinchMidSvgY = my;
+      }
+    });
+
+    svg.addEventListener('pointermove', (e) => {
+      if (!pointers.has(e.pointerId)) return;
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+      if (pointers.size === 1) {
+        const rect = svg.getBoundingClientRect();
+        const dx = (e.clientX - dragStartClientX) * (W / rect.width);
+        const dy = (e.clientY - dragStartClientY) * (H / rect.height);
+        tx = dragBaseTx + dx;
+        ty = dragBaseTy + dy;
+        applyTransform();
+      } else if (pointers.size === 2 && pinchStartDist > 0) {
+        const [p1, p2] = [...pointers.values()];
+        const dist = Math.hypot(p2.x - p1.x, p2.y - p1.y);
+        const newScale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, pinchStartScale * (dist / pinchStartDist)));
+        const [mx, my] = clientToSvg((p1.x + p2.x) / 2, (p1.y + p2.y) / 2);
+        tx = mx - (pinchMidSvgX - pinchStartTx) * (newScale / pinchStartScale);
+        ty = my - (pinchMidSvgY - pinchStartTy) * (newScale / pinchStartScale);
+        scale = newScale;
+        applyTransform();
+      }
+    });
+
+    function endPointer(e) {
+      pointers.delete(e.pointerId);
+      if (pointers.size === 1) {
+        const [rem] = [...pointers.values()];
+        dragStartClientX = rem.x;
+        dragStartClientY = rem.y;
+        dragBaseTx = tx;
+        dragBaseTy = ty;
+      }
+    }
+    svg.addEventListener('pointerup', endPointer);
+    svg.addEventListener('pointercancel', endPointer);
+
+    svg.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const factor = e.deltaY < 0 ? 1.15 : 0.87;
+      const newScale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, scale * factor));
+      const [mx, my] = clientToSvg(e.clientX, e.clientY);
+      tx = mx - (mx - tx) * (newScale / scale);
+      ty = my - (my - ty) * (newScale / scale);
+      scale = newScale;
+      applyTransform();
+    }, { passive: false });
+
+    svg.addEventListener('dblclick', (e) => {
+      if (e.target.closest('.pin-group')) return;
+      const newScale = Math.min(MAX_SCALE, scale * 1.6);
+      const [mx, my] = clientToSvg(e.clientX, e.clientY);
+      tx = mx - (mx - tx) * (newScale / scale);
+      ty = my - (my - ty) * (newScale / scale);
+      scale = newScale;
+      applyTransform();
+    });
+
+    document.getElementById('zoomIn').onclick = () => {
+      const ns = Math.min(MAX_SCALE, scale * 1.35);
+      tx = W / 2 - (W / 2 - tx) * (ns / scale);
+      ty = H / 2 - (H / 2 - ty) * (ns / scale);
+      scale = ns; applyTransform();
+    };
+    document.getElementById('zoomOut').onclick = () => {
+      const ns = Math.max(MIN_SCALE, scale * 0.74);
+      tx = W / 2 - (W / 2 - tx) * (ns / scale);
+      ty = H / 2 - (H / 2 - ty) * (ns / scale);
+      scale = ns; applyTransform();
+    };
+    document.getElementById('resetView').onclick = () => {
+      scale = 1; tx = 0; ty = 0; applyTransform();
+    };
+    document.getElementById('toggleLabels').onclick = () => {
+      showAllLabels = !showAllLabels;
+      renderControls();
+      applyTransform();
+    };
+    document.getElementById('fcClose').onclick = () => {
+      document.getElementById('floatingCard').classList.add('hidden');
+      selectedId = null;
+      renderMapPinsAndRoutes();
+      renderList();
+    };
+
+    function renderAll() {
+      renderControls();
+      renderMapPinsAndRoutes();
+      renderList();
+      applyTransform();
+    }
+
+    drawBaseMap();
+    renderAll();
+    selectPlace('home', false);
+  </script>
+</body>
+</html>
