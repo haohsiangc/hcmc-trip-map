@@ -4,11 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>胡志明市 6 天美食・咖啡・按摩互動地圖 (12/3–12/8)</title>
-  <meta name="description" content="40 個胡志明市精選美食、精品咖啡、頂級按摩與換匯採買據點互動地圖，含每日順路動線與 Google Maps 導航。" />
+  <meta name="description" content="40 個胡志明市精選美食、精品咖啡、頂級按摩與換匯採買據點 OpenStreetMap 互動地圖，含每日順路動線與 Google Maps 導航。" />
   <meta property="og:title" content="胡志明市 6 天美食・咖啡・按摩互動地圖 (12/3–12/8)" />
-  <meta property="og:description" content="40 個胡志明市精選美食、咖啡、按摩與順遊據點，支援分天檢視路線與一鍵開 Google Maps 導航。" />
+  <meta property="og:description" content="40 個胡志明市精選美食、咖啡、按摩與順遊據點，套用 OpenStreetMap 真實街道圖，支援分天檢視動線與一鍵導航。" />
   <meta property="og:type" content="website" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
     :root {
       --background: #f8fafc;
@@ -41,18 +43,73 @@
     body {
       font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", sans-serif;
     }
-    .map-canvas { cursor: grab; touch-action: none; }
-    .map-canvas:active { cursor: grabbing; }
-    .pin-group { cursor: pointer; }
-    .pin-group:hover .pin-ring { opacity: 0.45; }
-    @keyframes pulseRing {
-      0% { transform: scale(1); opacity: 0.65; }
-      70% { transform: scale(1.9); opacity: 0; }
-      100% { transform: scale(1.9); opacity: 0; }
-    }
-    .home-pulse { transform-box: fill-box; transform-origin: center; animation: pulseRing 2.2s infinite; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Custom Leaflet Markers & Tooltips */
+    .hcmc-marker-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hcmc-pin {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9999px;
+      color: #ffffff;
+      font-weight: 700;
+      border: 2.2px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.32);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .hcmc-pin:hover {
+      transform: scale(1.14);
+    }
+    .hcmc-pin.is-selected {
+      transform: scale(1.18);
+      border-width: 3px;
+      box-shadow: 0 0 0 5px rgba(234, 88, 12, 0.28), 0 4px 10px rgba(15, 23, 42, 0.4);
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(1); opacity: 0.65; }
+      70% { transform: scale(2.1); opacity: 0; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+    .home-pulse {
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background: #ef4444;
+      animation: pulseRing 2.2s infinite;
+      pointer-events: none;
+    }
+    .leaflet-tooltip.hcmc-label {
+      background: var(--card);
+      color: var(--foreground);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 2px 7px;
+      font-size: 11.5px;
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.16);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .leaflet-tooltip.hcmc-label::before {
+      display: none;
+    }
+    .leaflet-tooltip.hcmc-label.is-selected {
+      border-color: var(--primary);
+      border-width: 1.5px;
+      font-weight: 700;
+      z-index: 900 !important;
+    }
+    .leaflet-container {
+      background: var(--content);
+      font-family: inherit;
+    }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
@@ -98,52 +155,26 @@
       </div>
     </section>
 
-    <!-- Main Grid: Map + Detail/List -->
+    <!-- Main Grid: OpenStreetMap + Itinerary List -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
 
-      <!-- Left: Interactive SVG Map -->
+      <!-- Left: Interactive Leaflet + OpenStreetMap -->
       <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden flex flex-col">
         <div class="px-3.5 py-2.5 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs">
-          <span class="text-[var(--muted-foreground)]">滾輪/雙指縮放（放大可拉開密集地標）・拖曳平移・點選看導航</span>
-          <div class="flex items-center gap-1 shrink-0">
-            <button id="toggleLabels" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)]" title="切換顯示所有標籤">顯示店名</button>
-            <span id="zoomBadge" class="px-1.5 text-[var(--muted-foreground)] font-mono">100%</span>
-            <button id="zoomIn" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] font-mono" title="放大">＋</button>
-            <button id="zoomOut" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] font-mono" title="縮小">－</button>
-            <button id="resetView" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)]">重置</button>
+          <span class="text-[var(--muted-foreground)]">OpenStreetMap 真實街道・滾輪/雙指縮放・點地標看導航</span>
+          <div class="flex flex-wrap items-center gap-1 shrink-0">
+            <button id="tileOsm" class="px-2 py-1 rounded border text-xs transition-colors">OSM 標準</button>
+            <button id="tileVoyager" class="px-2 py-1 rounded border text-xs transition-colors">清爽街道</button>
+            <button id="toggleLabels" class="px-2 py-1 rounded border text-xs transition-colors" title="切換顯示所有店名">顯示店名</button>
+            <button id="resetView" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)]">重置視角</button>
           </div>
         </div>
 
-        <div class="relative w-full bg-[var(--content)]" style="height: 490px;">
-          <svg id="mapSvg" viewBox="0 0 900 620" class="w-full h-full map-canvas select-none">
-            <defs>
-              <pattern id="gridPat" width="45" height="45" patternUnits="userSpaceOnUse">
-                <path d="M 45 0 L 0 0 0 45" fill="none" stroke="currentColor" stroke-opacity="0.06" stroke-width="1"/>
-              </pattern>
-            </defs>
-            <g id="viewport">
-              <!-- Subtle map grid -->
-              <rect x="-400" y="-400" width="1700" height="1420" fill="url(#gridPat)" />
-
-              <!-- District soft blobs -->
-              <g id="districts"></g>
-
-              <!-- Saigon River & Ben Nghe Canal (real projected coords) -->
-              <g id="waterways"></g>
-
-              <!-- Major roads -->
-              <g id="roads"></g>
-
-              <!-- Route polyline for selected day -->
-              <g id="routeLayer"></g>
-
-              <!-- Place Pins -->
-              <g id="pinsLayer"></g>
-            </g>
-          </svg>
+        <div class="relative w-full h-[440px] sm:h-[520px]">
+          <div id="map" class="w-full h-full z-0"></div>
 
           <!-- Floating Selected Place Preview Bar -->
-          <div id="floatingCard" class="hidden absolute bottom-3 left-3 right-3 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 shadow-lg">
+          <div id="floatingCard" class="hidden absolute bottom-3 left-3 right-3 z-[1000] bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 shadow-xl">
             <div class="flex items-start justify-between gap-3">
               <div class="min-w-0 space-y-1">
                 <div class="flex flex-wrap items-center gap-1.5">
@@ -172,7 +203,7 @@
           <h2 id="listHeading" class="font-bold text-sm">完整行程清單</h2>
           <span id="listCount" class="text-xs text-[var(--muted-foreground)]"></span>
         </div>
-        <div id="placeList" class="divide-y divide-[var(--border)] max-h-[490px] overflow-y-auto"></div>
+        <div id="placeList" class="divide-y divide-[var(--border)] max-h-[520px] overflow-y-auto"></div>
       </div>
 
     </div>
@@ -592,119 +623,46 @@
       }
     ];
 
-    // Map Projection (Ho Chi Minh City bounds)
-    const BOUNDS = { minLat: 10.744, maxLat: 10.814, minLng: 106.650, maxLng: 106.748 };
-    const W = 900, H = 620, PAD = 48;
-    function project(lat, lng) {
-      const x = PAD + ((lng - BOUNDS.minLng) / (BOUNDS.maxLng - BOUNDS.minLng)) * (W - PAD * 2);
-      const y = H - PAD - ((lat - BOUNDS.minLat) / (BOUNDS.maxLat - BOUNDS.minLat)) * (H - PAD * 2);
-      return [x, y];
-    }
-
-    function ptsToPath(coords, close = false) {
-      return coords.map((c, i) => {
-        const [x, y] = project(c[0], c[1]);
-        return `${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`;
-      }).join(' ') + (close ? ' Z' : '');
-    }
-
     // State
     let activeDay = 0;
     let activeCat = 'all';
     let selectedId = 'home';
     let showAllLabels = false;
-    let scale = 1, tx = 0, ty = 0;
-    const MIN_SCALE = 0.8, MAX_SCALE = 7.0;
+    let activeTile = 'osm';
 
     function shortLabel(name) {
-      return name.length > 15 ? name.slice(0, 14) + '…' : name;
+      return name.length > 14 ? name.slice(0, 13) + '…' : name;
     }
 
-    function measureLabelWidth(str) {
-      let w = 0;
-      for (const ch of str) {
-        w += /[\u3000-\u9fff\uff00-\uffef]/.test(ch) ? 12.2 : 7.0;
-      }
-      return Math.max(54, Math.ceil(w + 18));
-    }
+    // Initialize Leaflet Map with OpenStreetMap
+    const map = L.map('map', {
+      center: [10.775, 106.698],
+      zoom: 13,
+      zoomControl: true
+    });
 
-    // Draw base geography
-    function drawBaseMap() {
-      const dLayer = document.getElementById('districts');
-      const wLayer = document.getElementById('waterways');
-      const rLayer = document.getElementById('roads');
+    const tileLayers = {
+      osm: L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
+      }),
+      voyager: L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+        subdomains: 'abcd',
+        maxZoom: 20,
+        attribution: '&copy; OpenStreetMap &copy; CARTO'
+      })
+    };
+    tileLayers.osm.addTo(map);
 
-      // District subtle zone ellipses
-      const zones = [
-        { name: '第五郡・堤岸 Chợ Lớn（住宿區）', lat: 10.754, lng: 106.669, rx: 118, ry: 54, color: '#ef4444' },
-        { name: '第一郡・市中心 D1', lat: 10.775, lng: 106.698, rx: 115, ry: 85, color: '#f97316' },
-        { name: '第三郡・老宅咖啡區 D3', lat: 10.781, lng: 106.684, rx: 85, ry: 68, color: '#b45309' },
-        { name: '第四郡・海鮮街 D4', lat: 10.761, lng: 106.704, rx: 68, ry: 34, color: '#eab308' },
-        { name: '第二郡・草田 Thảo Điền', lat: 10.804, lng: 106.735, rx: 95, ry: 55, color: '#10b981' }
-      ];
-      dLayer.innerHTML = zones.map(z => {
-        const [cx, cy] = project(z.lat, z.lng);
-        const ly = cy - z.ry + 18;
-        return `
-          <ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="${z.rx}" ry="${z.ry}" fill="${z.color}" fill-opacity="0.07" stroke="${z.color}" stroke-opacity="0.24" stroke-dasharray="5 5" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
-          <g class="map-label district-label" data-x="${cx.toFixed(1)}" data-y="${ly.toFixed(1)}" transform="translate(${cx.toFixed(1)}, ${ly.toFixed(1)})">
-            <text x="0" y="0" text-anchor="middle" font-size="12" font-weight="600" fill="var(--muted-foreground)" opacity="0.88">${z.name}</text>
-          </g>
-        `;
-      }).join('');
+    const routeGroup = L.layerGroup().addTo(map);
+    const markersGroup = L.layerGroup().addTo(map);
 
-      // Saigon River (curving around Thao Dien & D1)
-      const saigonRiver = [
-        [10.816, 106.716], [10.812, 106.726], [10.810, 106.739], [10.804, 106.745],
-        [10.797, 106.735], [10.793, 106.724], [10.786, 106.718], [10.777, 106.708],
-        [10.768, 106.708], [10.758, 106.714], [10.745, 106.722]
-      ];
-      // Ben Nghe / Tau Hu Canal (separates D1/D5 from D4/D8)
-      const canal = [
-        [10.768, 106.707], [10.764, 106.697], [10.757, 106.688], [10.750, 106.678],
-        [10.748, 106.665], [10.747, 106.652]
-      ];
-      // Nhieu Loc Canal (north of D1/D3)
-      const northCanal = [
-        [10.790, 106.716], [10.792, 106.701], [10.793, 106.688], [10.789, 106.675]
-      ];
-
-      const [rx, ry] = project(10.779, 106.715);
-      wLayer.innerHTML = `
-        <path d="${ptsToPath(saigonRiver)}" fill="none" stroke="#38bdf8" stroke-opacity="0.28" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="${ptsToPath(canal)}" fill="none" stroke="#38bdf8" stroke-opacity="0.22" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="${ptsToPath(northCanal)}" fill="none" stroke="#38bdf8" stroke-opacity="0.18" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-        <g class="map-label" data-x="${rx.toFixed(1)}" data-y="${ry.toFixed(1)}" transform="translate(${rx.toFixed(1)}, ${ry.toFixed(1)})">
-          <text x="0" y="0" font-size="12" fill="#0284c7" opacity="0.78" font-weight="600">西貢河 Sông Sài Gòn</text>
-        </g>
-      `;
-
-      // Major corridors (Tran Hung Dao, Nguyen Trai, Hai Ba Trung, Vo Nguyen Giap/Metro L1)
-      const roads = [
-        { pts: [[10.751, 106.656], [10.7543, 106.6787], [10.766, 106.694], [10.771, 106.698]] },
-        { pts: [[10.753, 106.659], [10.755, 106.674], [10.766, 106.688], [10.771, 106.693]] },
-        { pts: [[10.775, 106.704], [10.786, 106.695], [10.792, 106.689]] },
-        { pts: [[10.772, 106.698], [10.784, 106.710], [10.798, 106.727], [10.803, 106.737]], dashed: true, metro: true }
-      ];
-      const [mx, my] = project(10.797, 106.723);
-      const [ax, ay] = project(10.811, 106.663);
-      rLayer.innerHTML = roads.map(r => `
-        <path d="${ptsToPath(r.pts)}" fill="none"
-          stroke="${r.metro ? '#3b82f6' : 'var(--muted-foreground)'}"
-          stroke-opacity="${r.metro ? '0.38' : '0.20'}"
-          stroke-width="${r.metro ? '2.5' : '1.6'}"
-          vector-effect="non-scaling-stroke"
-          ${r.dashed ? 'stroke-dasharray="6 4"' : ''}
-          stroke-linecap="round"/>
-      `).join('') + `
-        <g class="map-label" data-x="${(mx - 18).toFixed(1)}" data-y="${(my - 6).toFixed(1)}" transform="translate(${(mx - 18).toFixed(1)}, ${(my - 6).toFixed(1)})">
-          <text x="0" y="0" font-size="12" fill="#3b82f6" opacity="0.82" font-weight="600">🚇 捷運 Line 1</text>
-        </g>
-        <g class="map-label" data-x="${ax.toFixed(1)}" data-y="${ay.toFixed(1)}" transform="translate(${ax.toFixed(1)}, ${ay.toFixed(1)})">
-          <rect x="-62" y="-12" width="124" height="22" rx="11" fill="var(--card)" stroke="var(--border)" />
-          <text x="0" y="3" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">↖ 往新山一機場 SGN</text>
-        </g>
-      `;
+    function setTileStyle(styleKey) {
+      if (activeTile === styleKey) return;
+      map.removeLayer(tileLayers[activeTile]);
+      activeTile = styleKey;
+      tileLayers[activeTile].addTo(map);
+      renderControls();
     }
 
     function getFilteredPlaces() {
@@ -745,13 +703,17 @@
       const meta = DAY_META.find(d => d.id === activeDay);
       document.getElementById('daySummary').textContent = meta.theme;
 
-      const lblBtn = document.getElementById('toggleLabels');
-      lblBtn.textContent = showAllLabels ? '隱藏店名' : '顯示店名';
-      lblBtn.className = `px-2 py-1 rounded border text-xs transition-colors ${
-        showAllLabels
+      const btnClass = (isOn) => `px-2 py-1 rounded border text-xs transition-colors ${
+        isOn
           ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]'
           : 'border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)]'
       }`;
+      document.getElementById('tileOsm').className = btnClass(activeTile === 'osm');
+      document.getElementById('tileVoyager').className = btnClass(activeTile === 'voyager');
+
+      const lblBtn = document.getElementById('toggleLabels');
+      lblBtn.textContent = showAllLabels ? '隱藏店名' : '顯示店名';
+      lblBtn.className = btnClass(showAllLabels);
 
       document.querySelectorAll('#dayTabs button').forEach(btn => {
         btn.onclick = () => {
@@ -770,57 +732,71 @@
       });
     }
 
-    function renderMapPinsAndRoutes() {
-      const list = getFilteredPlaces();
-      const routeLayer = document.getElementById('routeLayer');
-      const pinsLayer = document.getElementById('pinsLayer');
+    function renderMapMarkersAndRoutes() {
+      routeGroup.clearLayers();
+      markersGroup.clearLayers();
 
-      // Route polyline when a specific day is selected
+      const list = getFilteredPlaces();
+
+      // Dashed route line when a specific day is selected
       if (activeDay > 0) {
         const home = PLACES.find(p => p.id === 'home');
         const dayStops = PLACES.filter(p => p.day === activeDay).sort((a, b) => a.order - b.order);
-        const routeCoords = [home, ...dayStops].map(p => [p.lat, p.lng]);
-        routeLayer.innerHTML = `
-          <path d="${ptsToPath(routeCoords)}" fill="none" stroke="var(--primary)" stroke-width="2.2" vector-effect="non-scaling-stroke" stroke-dasharray="7 5" stroke-opacity="0.72" stroke-linecap="round" stroke-linejoin="round"/>
-        `;
-      } else {
-        routeLayer.innerHTML = '';
+        const routeLatLngs = [home, ...dayStops].map(p => [p.lat, p.lng]);
+        L.polyline(routeLatLngs, {
+          color: '#ea580c',
+          weight: 3,
+          opacity: 0.78,
+          dashArray: '8, 7',
+          lineCap: 'round',
+          lineJoin: 'round'
+        }).addTo(routeGroup);
       }
 
-      // Draw pins (selected pin last so it's on top)
-      const ordered = [...list].sort((a, b) => (a.id === selectedId ? 1 : b.id === selectedId ? -1 : a.cat === 'home' ? 1 : 0));
-      const inv = (1 / scale).toFixed(4);
-      const revealByZoom = showAllLabels || activeDay > 0 || scale >= 2.2;
+      const showLabelsNow = showAllLabels || activeDay > 0 || map.getZoom() >= 15;
 
-      pinsLayer.innerHTML = ordered.map(p => {
-        const [x, y] = project(p.lat, p.lng);
+      list.forEach(p => {
         const st = CAT_STYLE[p.cat];
         const isSel = p.id === selectedId;
         const isHome = p.cat === 'home';
-        const r = isHome ? 13 : (isSel ? 12 : 9.5);
+        const size = isHome ? 30 : (isSel ? 28 : 24);
         const badgeText = isHome ? '宿' : (activeDay > 0 ? String(p.order) : `D${p.day}`);
-        const labelStr = shortLabel(p.name);
-        const labelW = measureLabelWidth(labelStr);
-        const showLbl = isSel || isHome || revealByZoom;
-        return `
-          <g class="pin-group" data-id="${p.id}" data-x="${x.toFixed(1)}" data-y="${y.toFixed(1)}" transform="translate(${x.toFixed(1)}, ${y.toFixed(1)}) scale(${inv})">
-            ${isHome ? `<circle class="home-pulse" r="14" fill="${st.color}" opacity="0.35" />` : ''}
-            <circle class="pin-ring" r="${r + 6}" fill="${st.color}" opacity="${isSel ? '0.32' : '0'}" />
-            <circle r="${r}" fill="${st.color}" stroke="#ffffff" stroke-width="${isSel ? '2.8' : '2'}" />
-            <text y="3.8" text-anchor="middle" font-size="${isHome ? '11.5' : '10.5'}" font-weight="700" fill="#ffffff">${badgeText}</text>
-            <g class="pin-label" data-always="${isSel || isHome ? '1' : '0'}" style="display:${showLbl ? 'inline' : 'none'}" transform="translate(0, ${-r - 8})">
-              <rect x="${(-labelW / 2).toFixed(1)}" y="-14" width="${labelW}" height="20" rx="6" fill="var(--card)" stroke="${isSel ? st.color : 'var(--border)'}" stroke-width="${isSel ? '1.6' : '1'}" opacity="0.95"/>
-              <text y="0" text-anchor="middle" font-size="11.5" font-weight="${isSel || isHome ? '700' : '500'}" fill="var(--foreground)">${labelStr}</text>
-            </g>
-          </g>
-        `;
-      }).join('');
 
-      pinsLayer.querySelectorAll('.pin-group').forEach(g => {
-        g.onclick = (e) => {
-          e.stopPropagation();
-          selectPlace(g.dataset.id, true);
-        };
+        const iconHtml = `
+          <div class="hcmc-marker-wrap" style="width:${size}px;height:${size}px;">
+            ${isHome ? '<div class="home-pulse"></div>' : ''}
+            <div class="hcmc-pin ${isSel ? 'is-selected' : ''}" style="width:${size}px;height:${size}px;background:${st.color};font-size:${isHome ? 12 : 11}px;">
+              ${badgeText}
+            </div>
+          </div>
+        `;
+
+        const icon = L.divIcon({
+          className: '',
+          html: iconHtml,
+          iconSize: [size, size],
+          iconAnchor: [size / 2, size / 2]
+        });
+
+        const marker = L.marker([p.lat, p.lng], {
+          icon,
+          zIndexOffset: isSel ? 1000 : (isHome ? 500 : 100)
+        });
+
+        const permanentLabel = isSel || isHome || showLabelsNow;
+        marker.bindTooltip(shortLabel(p.name), {
+          permanent: permanentLabel,
+          direction: 'top',
+          offset: [0, -(size / 2 + 4)],
+          className: `hcmc-label ${isSel ? 'is-selected' : ''}`,
+          opacity: 0.96
+        });
+
+        marker.on('click', () => {
+          selectPlace(p.id, true, false);
+        });
+
+        marker.addTo(markersGroup);
       });
     }
 
@@ -859,11 +835,11 @@
       }).join('');
 
       container.querySelectorAll('[data-card]').forEach(el => {
-        el.onclick = () => selectPlace(el.dataset.card, false);
+        el.onclick = () => selectPlace(el.dataset.card, false, true);
       });
     }
 
-    function selectPlace(id, scrollList) {
+    function selectPlace(id, scrollList, panMap) {
       selectedId = id;
       const p = PLACES.find(item => item.id === id);
       if (!p) return;
@@ -883,7 +859,11 @@
       document.getElementById('fcMeta').textContent = `營業時間 / 資訊：${p.hours}`;
       document.getElementById('fcMapLink').href = p.url;
 
-      renderMapPinsAndRoutes();
+      if (panMap) {
+        map.flyTo([p.lat, p.lng], Math.max(map.getZoom(), 15), { duration: 0.45 });
+      }
+
+      renderMapMarkersAndRoutes();
       renderList();
 
       if (scrollList) {
@@ -892,177 +872,47 @@
       }
     }
 
-    function applyTransform() {
-      document.getElementById('viewport').setAttribute('transform', `translate(${tx.toFixed(1)}, ${ty.toFixed(1)}) scale(${scale.toFixed(4)})`);
-      const inv = (1 / scale).toFixed(4);
-      const revealByZoom = showAllLabels || activeDay > 0 || scale >= 2.2;
-
-      // Counter-scale every pin and map text label so they stay crisp & constant screen size (Google Maps style)
-      document.querySelectorAll('.pin-group').forEach(g => {
-        g.setAttribute('transform', `translate(${g.dataset.x}, ${g.dataset.y}) scale(${inv})`);
-        const lbl = g.querySelector('.pin-label');
-        if (lbl) {
-          lbl.style.display = (lbl.dataset.always === '1' || revealByZoom) ? 'inline' : 'none';
-        }
-      });
-      document.querySelectorAll('.map-label').forEach(g => {
-        g.setAttribute('transform', `translate(${g.dataset.x}, ${g.dataset.y}) scale(${inv})`);
-        if (g.classList.contains('district-label')) {
-          g.style.opacity = scale > 3.2 ? '0.35' : '1';
-        }
-      });
-
-      document.getElementById('zoomBadge').textContent = `${Math.round(scale * 100)}%`;
-    }
-
     function fitToActive() {
-      if (activeDay === 0) {
-        scale = 1; tx = 0; ty = 0; applyTransform(); return;
-      }
       const list = getFilteredPlaces();
-      const pts = list.map(p => project(p.lat, p.lng));
-      const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
-      const minX = Math.min(...xs), maxX = Math.max(...xs);
-      const minY = Math.min(...ys), maxY = Math.max(...ys);
-      const bw = Math.max(maxX - minX, 140) + 140;
-      const bh = Math.max(maxY - minY, 110) + 140;
-      scale = Math.min(3.0, Math.max(1, Math.min(W / bw, H / bh)));
-      const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
-      tx = W / 2 - cx * scale;
-      ty = H / 2 - cy * scale;
-      applyTransform();
+      if (!list.length) return;
+      const bounds = L.latLngBounds(list.map(p => [p.lat, p.lng]));
+      map.fitBounds(bounds, { padding: [55, 55], maxZoom: 16 });
     }
 
-    // Pan & Zoom interactions (mouse, wheel, and 2-finger touch pinch)
-    const svg = document.getElementById('mapSvg');
-    const pointers = new Map();
-    let dragBaseTx = 0, dragBaseTy = 0, dragStartClientX = 0, dragStartClientY = 0;
-    let pinchStartDist = 0, pinchStartScale = 1, pinchMidSvgX = 0, pinchMidSvgY = 0, pinchStartTx = 0, pinchStartTy = 0;
-
-    function clientToSvg(clientX, clientY) {
-      const rect = svg.getBoundingClientRect();
-      return [
-        ((clientX - rect.left) / rect.width) * W,
-        ((clientY - rect.top) / rect.height) * H
-      ];
-    }
-
-    svg.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('.pin-group')) return;
-      svg.setPointerCapture(e.pointerId);
-      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-
-      if (pointers.size === 1) {
-        dragStartClientX = e.clientX;
-        dragStartClientY = e.clientY;
-        dragBaseTx = tx;
-        dragBaseTy = ty;
-      } else if (pointers.size === 2) {
-        const [p1, p2] = [...pointers.values()];
-        pinchStartDist = Math.hypot(p2.x - p1.x, p2.y - p1.y);
-        pinchStartScale = scale;
-        pinchStartTx = tx;
-        pinchStartTy = ty;
-        const [mx, my] = clientToSvg((p1.x + p2.x) / 2, (p1.y + p2.y) / 2);
-        pinchMidSvgX = mx;
-        pinchMidSvgY = my;
+    // Re-evaluate auto-labels when crossing zoom threshold 15
+    let lastAutoLabelState = false;
+    map.on('zoomend', () => {
+      const nowState = map.getZoom() >= 15;
+      if (nowState !== lastAutoLabelState && activeDay === 0 && !showAllLabels) {
+        lastAutoLabelState = nowState;
+        renderMapMarkersAndRoutes();
       }
     });
 
-    svg.addEventListener('pointermove', (e) => {
-      if (!pointers.has(e.pointerId)) return;
-      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-
-      if (pointers.size === 1) {
-        const rect = svg.getBoundingClientRect();
-        const dx = (e.clientX - dragStartClientX) * (W / rect.width);
-        const dy = (e.clientY - dragStartClientY) * (H / rect.height);
-        tx = dragBaseTx + dx;
-        ty = dragBaseTy + dy;
-        applyTransform();
-      } else if (pointers.size === 2 && pinchStartDist > 0) {
-        const [p1, p2] = [...pointers.values()];
-        const dist = Math.hypot(p2.x - p1.x, p2.y - p1.y);
-        const newScale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, pinchStartScale * (dist / pinchStartDist)));
-        const [mx, my] = clientToSvg((p1.x + p2.x) / 2, (p1.y + p2.y) / 2);
-        tx = mx - (pinchMidSvgX - pinchStartTx) * (newScale / pinchStartScale);
-        ty = my - (pinchMidSvgY - pinchStartTy) * (newScale / pinchStartScale);
-        scale = newScale;
-        applyTransform();
-      }
-    });
-
-    function endPointer(e) {
-      pointers.delete(e.pointerId);
-      if (pointers.size === 1) {
-        const [rem] = [...pointers.values()];
-        dragStartClientX = rem.x;
-        dragStartClientY = rem.y;
-        dragBaseTx = tx;
-        dragBaseTy = ty;
-      }
-    }
-    svg.addEventListener('pointerup', endPointer);
-    svg.addEventListener('pointercancel', endPointer);
-
-    svg.addEventListener('wheel', (e) => {
-      e.preventDefault();
-      const factor = e.deltaY < 0 ? 1.15 : 0.87;
-      const newScale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, scale * factor));
-      const [mx, my] = clientToSvg(e.clientX, e.clientY);
-      tx = mx - (mx - tx) * (newScale / scale);
-      ty = my - (my - ty) * (newScale / scale);
-      scale = newScale;
-      applyTransform();
-    }, { passive: false });
-
-    svg.addEventListener('dblclick', (e) => {
-      if (e.target.closest('.pin-group')) return;
-      const newScale = Math.min(MAX_SCALE, scale * 1.6);
-      const [mx, my] = clientToSvg(e.clientX, e.clientY);
-      tx = mx - (mx - tx) * (newScale / scale);
-      ty = my - (my - ty) * (newScale / scale);
-      scale = newScale;
-      applyTransform();
-    });
-
-    document.getElementById('zoomIn').onclick = () => {
-      const ns = Math.min(MAX_SCALE, scale * 1.35);
-      tx = W / 2 - (W / 2 - tx) * (ns / scale);
-      ty = H / 2 - (H / 2 - ty) * (ns / scale);
-      scale = ns; applyTransform();
-    };
-    document.getElementById('zoomOut').onclick = () => {
-      const ns = Math.max(MIN_SCALE, scale * 0.74);
-      tx = W / 2 - (W / 2 - tx) * (ns / scale);
-      ty = H / 2 - (H / 2 - ty) * (ns / scale);
-      scale = ns; applyTransform();
-    };
-    document.getElementById('resetView').onclick = () => {
-      scale = 1; tx = 0; ty = 0; applyTransform();
-    };
+    document.getElementById('tileOsm').onclick = () => setTileStyle('osm');
+    document.getElementById('tileVoyager').onclick = () => setTileStyle('voyager');
     document.getElementById('toggleLabels').onclick = () => {
       showAllLabels = !showAllLabels;
       renderControls();
-      applyTransform();
+      renderMapMarkersAndRoutes();
     };
+    document.getElementById('resetView').onclick = () => fitToActive();
     document.getElementById('fcClose').onclick = () => {
       document.getElementById('floatingCard').classList.add('hidden');
       selectedId = null;
-      renderMapPinsAndRoutes();
+      renderMapMarkersAndRoutes();
       renderList();
     };
 
     function renderAll() {
       renderControls();
-      renderMapPinsAndRoutes();
+      renderMapMarkersAndRoutes();
       renderList();
-      applyTransform();
     }
 
-    drawBaseMap();
     renderAll();
-    selectPlace('home', false);
+    fitToActive();
+    selectPlace('home', false, false);
   </script>
 </body>
 </html>
