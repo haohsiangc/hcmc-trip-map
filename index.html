@@ -4,13 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>胡志明市 6 天美食・咖啡・按摩互動地圖 (12/3–12/8)</title>
-  <meta name="description" content="40 個胡志明市精選美食、精品咖啡、頂級按摩與換匯採買據點 OpenStreetMap 互動地圖，含每日順路動線與 Google Maps 導航。" />
+  <meta name="description" content="43 個胡志明市與西寧黑婆山精選美食、精品咖啡、頂級按摩與順遊據點 Google Maps 互動地圖，含每日順路動線與一鍵導航。" />
   <meta property="og:title" content="胡志明市 6 天美食・咖啡・按摩互動地圖 (12/3–12/8)" />
-  <meta property="og:description" content="40 個胡志明市精選美食、咖啡、按摩與順遊據點，套用 OpenStreetMap 真實街道圖，支援分天檢視動線與一鍵導航。" />
+  <meta property="og:description" content="43 個胡志明市與西寧精選美食、咖啡、按摩與順遊據點，套用 Google Maps 原生繁中底圖，支援分天檢視動線與街景預覽。" />
   <meta property="og:type" content="website" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
-  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
     :root {
       --background: #f8fafc;
@@ -46,7 +44,16 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Custom Leaflet Markers & Tooltips */
+    /* Custom Google Maps Overlay Markers & Floating Labels */
+    .hcmc-overlay {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      cursor: pointer;
+      user-select: none;
+    }
+    .hcmc-overlay:hover {
+      z-index: 950 !important;
+    }
     .hcmc-marker-wrap {
       position: relative;
       display: flex;
@@ -61,16 +68,16 @@
       color: #ffffff;
       font-weight: 700;
       border: 2.2px solid #ffffff;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.32);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.36);
       transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
-    .hcmc-pin:hover {
+    .hcmc-overlay:hover .hcmc-pin {
       transform: scale(1.14);
     }
     .hcmc-pin.is-selected {
       transform: scale(1.18);
       border-width: 3px;
-      box-shadow: 0 0 0 5px rgba(234, 88, 12, 0.28), 0 4px 10px rgba(15, 23, 42, 0.4);
+      box-shadow: 0 0 0 5px rgba(234, 88, 12, 0.28), 0 4px 10px rgba(15, 23, 42, 0.45);
     }
     @keyframes pulseRing {
       0% { transform: scale(1); opacity: 0.65; }
@@ -85,7 +92,11 @@
       animation: pulseRing 2.2s infinite;
       pointer-events: none;
     }
-    .leaflet-tooltip.hcmc-label {
+    .hcmc-label {
+      position: absolute;
+      bottom: calc(100% + 5px);
+      left: 50%;
+      transform: translateX(-50%);
       background: var(--card);
       color: var(--foreground);
       border: 1px solid var(--border);
@@ -93,22 +104,21 @@
       padding: 2px 7px;
       font-size: 11.5px;
       font-weight: 600;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.16);
+      line-height: 1.35;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.2);
       white-space: nowrap;
       pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.12s ease;
     }
-    .leaflet-tooltip.hcmc-label::before {
-      display: none;
+    .hcmc-overlay.show-label .hcmc-label,
+    .hcmc-overlay:hover .hcmc-label {
+      opacity: 0.97;
     }
-    .leaflet-tooltip.hcmc-label.is-selected {
+    .hcmc-label.is-selected {
       border-color: var(--primary);
       border-width: 1.5px;
       font-weight: 700;
-      z-index: 900 !important;
-    }
-    .leaflet-container {
-      background: var(--content);
-      font-family: inherit;
     }
   </style>
 </head>
@@ -155,24 +165,33 @@
       </div>
     </section>
 
-    <!-- Main Grid: OpenStreetMap + Itinerary List -->
+    <!-- Main Grid: Google Maps + Itinerary List -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
 
-      <!-- Left: Interactive Leaflet + OpenStreetMap -->
+      <!-- Left: Interactive Google Maps -->
       <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden flex flex-col">
         <div class="px-3.5 py-2.5 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs">
-          <span class="text-[var(--muted-foreground)]">OpenStreetMap 真實街道・滾輪/雙指縮放・點地標看導航</span>
+          <span class="text-[var(--muted-foreground)]">Google Maps 繁中底圖・可拖小黃人看街景・點地標看導航</span>
           <div class="flex flex-wrap items-center gap-1 shrink-0">
-            <button id="tileEsri" class="px-2 py-1 rounded border text-xs transition-colors">Esri 街道</button>
-            <button id="tileOsm" class="px-2 py-1 rounded border text-xs transition-colors">OSM 標準</button>
-            <button id="tileHot" class="px-2 py-1 rounded border text-xs transition-colors">清爽街道</button>
+            <button id="mapRoad" class="px-2 py-1 rounded border text-xs transition-colors">街道圖</button>
+            <button id="mapHybrid" class="px-2 py-1 rounded border text-xs transition-colors">衛星混合</button>
+            <button id="mapTerrain" class="px-2 py-1 rounded border text-xs transition-colors">地形圖</button>
             <button id="toggleLabels" class="px-2 py-1 rounded border text-xs transition-colors" title="切換顯示所有店名">顯示店名</button>
             <button id="resetView" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)]">重置視角</button>
           </div>
         </div>
 
-        <div class="relative w-full h-[440px] sm:h-[520px]">
+        <div class="relative w-full h-[440px] sm:h-[520px] bg-[var(--content)]">
           <div id="map" class="w-full h-full z-0"></div>
+          <div id="mapError" class="hidden absolute inset-0 z-[1100] flex items-center justify-center p-6 bg-[var(--card)]/95 text-center">
+            <div class="max-w-sm space-y-2">
+              <div class="text-base font-bold">Google Maps 載入受限</div>
+              <p id="mapErrorMsg" class="text-xs text-[var(--muted-foreground)] leading-relaxed"></p>
+              <a href="https://haohsiangc.github.io/hcmc-trip-map/" target="_blank" rel="noopener" class="inline-block text-xs px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-medium">
+                開啟 GitHub Pages 正式網址 ↗
+              </a>
+            </div>
+          </div>
 
           <!-- Floating Selected Place Preview Bar -->
           <div id="floatingCard" class="hidden absolute bottom-3 left-3 right-3 z-[1000] bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 shadow-xl">
@@ -212,10 +231,10 @@
 
   <script>
     const DAY_META = [
-      { id: 0, label: '全部 6 天', short: '全部', theme: '43 個精選據點（市區 40 站＋Day 4 西寧黑婆山＆高台教一日遊，點各天看每日順路動線）' },
+      { id: 0, label: '全部 6 天', short: '全部', theme: '43 個精選據點（市區 39 站＋D3 古芝地道＋D4 西寧黑婆山＆高台教，點各天看每日動線）' },
       { id: 1, label: 'Day 1 (12/3 四)', short: 'D1 抵達×第一郡', theme: '10:25 抵胡志明 → 錦麗河粉 → 同起街換匯 → The Workshop＆26號老宅 → 中央郵局 → Miu Miu 按摩 → 濱城美食' },
       { id: 2, label: 'Day 2 (12/4 五)', short: 'D2 第三郡×海鮮街', theme: '88年炭火咖啡＆石鍋河粉 → Every Half → IG 4.9★ Đào Liễu → 粉紅教堂 → 黑暗按摩 → 第四郡炒螺' },
-      { id: 3, label: 'Day 3 (12/5 六)', short: 'D3 草田慢活日', theme: '草田 Thảo Điền：旗艦烘豆 → 越法老宅 → IG 美術館潮店 STRESSMAMA → 花園 Spa → Pizza 4P\'s' },
+      { id: 3, label: 'Day 3 (12/5 六)', short: 'D3 古芝地道×草田', theme: '上午古芝地道半日遊（07:30–13:30）→ 下午回草田：Madame Lam 晚午餐 → STRESSMAMA → 咖啡＆花園 Spa → Pizza 4P\'s' },
       { id: 4, label: 'Day 4 (12/6 日)', short: 'D4 黑婆山×高台教', theme: '西寧一日包車/跟團：12:00 高台教總教廷午間大典 → 西寧嫩牛肉 → 黑婆山 986m 纜車 → 返市區吃米其林一星 Anan' },
       { id: 5, label: 'Day 5 (12/7 一)', short: 'D5 堤岸×採買宵夜', theme: '東源雞飯＆天后宮 → 雞絲油飯＆蛋咖啡＆Marou → Hum Spa → 炒螺 → 超市挖寶＆深夜碎米飯' },
       { id: 6, label: 'Day 6 (12/8 二)', short: 'D6 鐵板牛×洗頭返台', theme: '越式鐵板牛 Bò Né → 最後一杯蛋咖啡 → Mộc Kim 越式洗頭頭療 → 外帶法國麵包 → 13:45 出發機場（16:45 VN570）' }
@@ -411,62 +430,63 @@
         url: gmap('Oc Oanh 534 Vinh Khanh District 4 Ho Chi Minh City')
       },
 
-      // Day 3 (12/5 Sat) - Thao Dien (District 2)
+      // Day 3 (12/5 Sat) - Cu Chi Tunnels Morning + Afternoon Return to Thao Dien (District 2)
       {
-        id: 'd3-1', day: 3, order: 1, cat: 'cafe', district: '第二郡 Thảo Điền',
-        name: 'Every Half Roastery（草田旗艦工坊）',
-        lat: 10.8035, lng: 106.7330,
-        time: '10:00 早晨咖啡',
-        hours: '07:00–21:30｜4.7★',
-        note: '可搭捷運 Line 1 到 Thảo Điền 站！一樓有大片玻璃烘豆工坊，推薦試試少見的 Fine Robusta 與 Liberica 精品手沖。',
-        url: gmap('Every Half Roastery Thao Dien 01 Duong So 10 Thao Dien Ho Chi Minh City')
+        id: 'd3-1', day: 3, order: 1, cat: 'sight', district: '古芝縣 Củ Chi',
+        name: '古芝地道（Địa đạo Củ Chi・Bến Đình 區）',
+        lat: 11.0613, lng: 106.5281,
+        time: '07:30 出發・上午半日遊（約 13:30 返市區）',
+        hours: '07:00–17:00｜車程約 1.5 小時｜4.5★',
+        booking: true,
+        note: '可訂 Klook／GetYourGuide 上午半日小團或包車（07:30–08:00 出發，12:00 返程約 13:30 抵市區）！參觀越戰 200+ 公里地下坑道、竹刺陷阱、鑽體驗地道、吃戰時蒸木薯配花生鹽（可自費 AK-47 實彈射擊）。建議穿深色耐髒輕便服＋布鞋＋防蚊液（想避開人潮也可選再往北 20 分鐘的 Bến Dược 區）。',
+        url: gmap('Cu Chi Tunnels Ben Dinh Ho Chi Minh City Vietnam')
       },
       {
         id: 'd3-2', day: 3, order: 2, cat: 'food', district: '第二郡 Thảo Điền',
         name: 'Madame Lam（現代越法料理）',
         lat: 10.8038, lng: 106.7347,
-        time: '12:00 午餐',
-        hours: '07:00–22:00｜4.8★ 米其林入選',
+        time: '14:00 回市區晚午餐',
+        hours: '07:00–22:00（全天供餐）｜4.8★ 米其林入選',
         booking: true,
-        note: '連續 4 年米其林入選！法式印度支那風格庭園老宅，氣氛滿分，精緻演繹越南南北經典料理，價格合理不貴。',
+        note: '古芝回來剛好銜接！全天供餐免擔心過了午休時段，連續 4 年米其林入選的印度支那庭園老宅，吹冷氣吃精緻越南南北料理超舒爽。',
         url: gmap('Madame Lam 10 Tran Ngoc Dien Thao Dien Ho Chi Minh City')
       },
       {
         id: 'd3-3', day: 3, order: 3, cat: 'sight', district: '第二郡 Thảo Điền',
         name: 'STRESSMAMA 旗艦店（& MAMA BARBAR 咖啡）',
         lat: 10.8058, lng: 106.7366,
-        time: '13:45 美術館級潮牌＆庭院咖啡',
+        time: '15:15 美術館級潮牌＆庭院咖啡',
         hours: '09:00–21:45｜4.9★（260+評）',
-        note: '✨ IG 推薦！2026 草田新開幕獨棟老宅別墅旗艦店（39B Nguyễn Duy Hiệu），一樓大庭院結合 MAMA BARBAR 咖啡酒吧、二樓像藝廊展覽館，離 Madame Lam 與 Mộc Hương Spa 都只要走 3–4 分鐘！',
+        note: '✨ IG 推薦！2026 草田新開幕獨棟老宅別墅旗艦店（39B Nguyễn Duy Hiệu），一樓大庭院結合 MAMA BARBAR 咖啡酒吧、二樓像藝廊展覽館，從 Madame Lam 走 4 分鐘就到！',
         url: gmap('STRESSMAMA 39B Nguyen Duy Hieu Thao Dien Ho Chi Minh City')
       },
       {
-        id: 'd3-4', day: 3, order: 4, cat: 'cafe', district: '平盛郡 / 草田周邊',
-        name: 'Bosgaurus Coffee Roasters（選訪）',
-        lat: 10.7897, lng: 106.7186,
-        time: '15:15 午後精品咖啡（選訪）',
-        hours: '07:00–19:00｜4.5★',
-        note: '越南精品咖啡教父級品牌；若想全程待在草田慢逛 STRESSMAMA 與 Xuân Thủy 選物街，這站也可自由略過不趕路。',
-        url: gmap('Bosgaurus Coffee Roasters Saigon Pearl Ho Chi Minh City')
+        id: 'd3-4', day: 3, order: 4, cat: 'cafe', district: '第二郡 Thảo Điền',
+        name: 'Every Half Roastery（草田旗艦工坊）',
+        lat: 10.8035, lng: 106.7330,
+        time: '16:00 午後精品咖啡（選訪）',
+        hours: '07:00–21:30｜4.7★',
+        note: '離 STRESSMAMA 與 Spa 都只需走 4 分鐘！一樓大片玻璃烘豆工坊，想試少見的 Fine Robusta／Liberica 手沖就來喝一杯，累了也可直接去 Spa 放鬆。',
+        url: gmap('Every Half Roastery Thao Dien 01 Duong So 10 Thao Dien Ho Chi Minh City')
       },
       {
         id: 'd3-5', day: 3, order: 5, cat: 'spa', district: '第二郡 Thảo Điền',
         name: 'Mộc Hương Wellness Thảo Điền',
         lat: 10.8045, lng: 106.7355,
-        time: '16:30 花園別墅 Spa',
+        time: '17:00 花園別墅 Spa 洗塵紓壓',
         hours: '09:00–22:00｜4.6★（1,200+評）',
         booking: true,
-        note: '草田區最夢幻的綠意庭園獨棟別墅 Spa！伴隨鳥鳴與天然草本香氣，推草藥熱敷＋芳療全身按摩，度假感爆棚。',
+        note: '早上鑽古芝地道流汗後最棒的獎賞！草田綠意庭園獨棟別墅 Spa，草藥熱敷＋芳療全身按摩直接把上午疲勞一次清零。',
         url: gmap('Moc Huong Wellness Thao Dien 61 Xuan Thuy Ho Chi Minh City')
       },
       {
         id: 'd3-6', day: 3, order: 6, cat: 'food', district: '第二郡 Thảo Điền',
         name: 'Pizza 4P\'s（Trần Ngọc Diện 店）',
         lat: 10.8044, lng: 106.7368,
-        time: '19:00 必吃晚餐',
+        time: '19:15 週六必吃晚餐',
         hours: '11:00–23:00｜4.9★（3,000+評）',
         booking: true,
-        note: '✨ IG 踩點清單！越南現象級日義窯烤披薩，必點自製鮮奶 Burrata 帕瑪火腿披薩（可雙拼）＋蟹肉番茄奶油義大利麵，務必提前官網訂位！',
+        note: '✨ IG 踩點清單！從 Spa 走路 2 分鐘就到！越南現象級日義窯烤披薩，必點自製鮮奶 Burrata 帕瑪火腿披薩（可雙拼）＋蟹肉番茄奶油義大利麵，週六晚間務必提前官網訂位！',
         url: gmap('Pizza 4Ps Tran Ngoc Dien 44 Tran Ngoc Dien Ho Chi Minh City')
       },
 
@@ -658,44 +678,35 @@
     let activeCat = 'all';
     let selectedId = 'home';
     let showAllLabels = false;
-    let activeTile = 'esri';
+    let activeMapType = 'roadmap';
+
+    let map = null;
+    let routePolyline = null;
+    let activeOverlays = [];
+    let HcmcMarkerOverlay = null;
+    let lastAutoLabelState = false;
 
     function shortLabel(name) {
       return name.length > 14 ? name.slice(0, 13) + '…' : name;
     }
 
-    // Initialize Leaflet Map with OpenStreetMap / Esri tiles
-    const map = L.map('map', {
-      center: [10.775, 106.698],
-      zoom: 13,
-      zoomControl: true
-    });
+    function showMapError(msg) {
+      const box = document.getElementById('mapError');
+      document.getElementById('mapErrorMsg').textContent = msg;
+      box.classList.remove('hidden');
+    }
 
-    const tileLayers = {
-      osm: L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
-      }),
-      hot: L.tileLayer('https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png', {
-        subdomains: 'abc',
-        maxZoom: 19,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, HOT'
-      }),
-      esri: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
-        maxZoom: 19,
-        attribution: 'Tiles &copy; Esri'
-      })
+    window.gm_authFailure = function () {
+      showMapError('此 Google Maps API 金鑰目前僅允許在設定好的網域（https://haohsiangc.github.io/*）使用，或尚未啟用 Maps JavaScript API／計費帳戶。右側完整行程清單與各景點「地圖 ↗」導航仍可正常使用！');
     };
-    tileLayers.esri.addTo(map);
 
-    const routeGroup = L.layerGroup().addTo(map);
-    const markersGroup = L.layerGroup().addTo(map);
+    window.handleMapLoadError = function () {
+      showMapError('無法連線載入 Google Maps 腳本，請檢查網路狀態或重新整理頁面。右側行程清單仍可正常開啟 Google Maps 導航。');
+    };
 
-    function setTileStyle(styleKey) {
-      if (activeTile === styleKey) return;
-      map.removeLayer(tileLayers[activeTile]);
-      activeTile = styleKey;
-      tileLayers[activeTile].addTo(map);
+    function setMapType(typeKey) {
+      activeMapType = typeKey;
+      if (map) map.setMapTypeId(typeKey);
       renderControls();
     }
 
@@ -742,9 +753,9 @@
           ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]'
           : 'border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)]'
       }`;
-      document.getElementById('tileOsm').className = btnClass(activeTile === 'osm');
-      document.getElementById('tileHot').className = btnClass(activeTile === 'hot');
-      document.getElementById('tileEsri').className = btnClass(activeTile === 'esri');
+      document.getElementById('mapRoad').className = btnClass(activeMapType === 'roadmap');
+      document.getElementById('mapHybrid').className = btnClass(activeMapType === 'hybrid');
+      document.getElementById('mapTerrain').className = btnClass(activeMapType === 'terrain');
 
       const lblBtn = document.getElementById('toggleLabels');
       lblBtn.textContent = showAllLabels ? '隱藏店名' : '顯示店名';
@@ -767,9 +778,18 @@
       });
     }
 
+    function clearMapOverlays() {
+      if (routePolyline) {
+        routePolyline.setMap(null);
+        routePolyline = null;
+      }
+      activeOverlays.forEach(ov => ov.setMap(null));
+      activeOverlays = [];
+    }
+
     function renderMapMarkersAndRoutes() {
-      routeGroup.clearLayers();
-      markersGroup.clearLayers();
+      if (!map || !HcmcMarkerOverlay) return;
+      clearMapOverlays();
 
       const list = getFilteredPlaces();
 
@@ -777,18 +797,26 @@
       if (activeDay > 0) {
         const home = PLACES.find(p => p.id === 'home');
         const dayStops = PLACES.filter(p => p.day === activeDay).sort((a, b) => a.order - b.order);
-        const routeLatLngs = [home, ...dayStops].map(p => [p.lat, p.lng]);
-        L.polyline(routeLatLngs, {
-          color: '#ea580c',
-          weight: 3,
-          opacity: 0.78,
-          dashArray: '8, 7',
-          lineCap: 'round',
-          lineJoin: 'round'
-        }).addTo(routeGroup);
+        const routeLatLngs = [home, ...dayStops].map(p => ({ lat: p.lat, lng: p.lng }));
+        routePolyline = new google.maps.Polyline({
+          path: routeLatLngs,
+          strokeOpacity: 0,
+          strokeColor: '#ea580c',
+          icons: [{
+            icon: {
+              path: 'M 0,-1 0,1',
+              strokeOpacity: 0.85,
+              strokeWeight: 3.2,
+              scale: 3.4
+            },
+            offset: '0',
+            repeat: '16px'
+          }],
+          map
+        });
       }
 
-      const showLabelsNow = showAllLabels || activeDay > 0 || map.getZoom() >= 15;
+      const showLabelsNow = showAllLabels || activeDay > 0 || (map.getZoom() || 13) >= 15;
 
       list.forEach(p => {
         const st = CAT_STYLE[p.cat];
@@ -796,42 +824,26 @@
         const isHome = p.cat === 'home';
         const size = isHome ? 30 : (isSel ? 28 : 24);
         const badgeText = isHome ? '宿' : (activeDay > 0 ? String(p.order) : `D${p.day}`);
-
-        const iconHtml = `
-          <div class="hcmc-marker-wrap" style="width:${size}px;height:${size}px;">
-            ${isHome ? '<div class="home-pulse"></div>' : ''}
-            <div class="hcmc-pin ${isSel ? 'is-selected' : ''}" style="width:${size}px;height:${size}px;background:${st.color};font-size:${isHome ? 12 : 11}px;">
-              ${badgeText}
-            </div>
-          </div>
-        `;
-
-        const icon = L.divIcon({
-          className: '',
-          html: iconHtml,
-          iconSize: [size, size],
-          iconAnchor: [size / 2, size / 2]
-        });
-
-        const marker = L.marker([p.lat, p.lng], {
-          icon,
-          zIndexOffset: isSel ? 1000 : (isHome ? 500 : 100)
-        });
-
         const permanentLabel = isSel || isHome || showLabelsNow;
-        marker.bindTooltip(shortLabel(p.name), {
-          permanent: permanentLabel,
-          direction: 'top',
-          offset: [0, -(size / 2 + 4)],
-          className: `hcmc-label ${isSel ? 'is-selected' : ''}`,
-          opacity: 0.96
-        });
+        const zIndex = isSel ? 1000 : (isHome ? 500 : 100);
 
-        marker.on('click', () => {
-          selectPlace(p.id, true, false);
+        const overlay = new HcmcMarkerOverlay({
+          position: new google.maps.LatLng(p.lat, p.lng),
+          zIndex,
+          showLabel: permanentLabel,
+          html: `
+            <div class="hcmc-marker-wrap" style="width:${size}px;height:${size}px;">
+              <div class="hcmc-label ${isSel ? 'is-selected' : ''}">${shortLabel(p.name)}</div>
+              ${isHome ? '<div class="home-pulse"></div>' : ''}
+              <div class="hcmc-pin ${isSel ? 'is-selected' : ''}" style="width:${size}px;height:${size}px;background:${st.color};font-size:${isHome ? 12 : 11}px;">
+                ${badgeText}
+              </div>
+            </div>
+          `,
+          onClick: () => selectPlace(p.id, true, false)
         });
-
-        marker.addTo(markersGroup);
+        overlay.setMap(map);
+        activeOverlays.push(overlay);
       });
     }
 
@@ -894,8 +906,11 @@
       document.getElementById('fcMeta').textContent = `營業時間 / 資訊：${p.hours}`;
       document.getElementById('fcMapLink').href = p.url;
 
-      if (panMap) {
-        map.flyTo([p.lat, p.lng], Math.max(map.getZoom(), 15), { duration: 0.45 });
+      if (panMap && map) {
+        map.panTo({ lat: p.lat, lng: p.lng });
+        if ((map.getZoom() || 13) < 15) {
+          map.setZoom(15);
+        }
       }
 
       renderMapMarkersAndRoutes();
@@ -908,28 +923,23 @@
     }
 
     function fitToActive() {
+      if (!map) return;
       const list = getFilteredPlaces();
       if (!list.length) return;
       // On "All 6 Days" view, focus on Ho Chi Minh City spots so Tây Ninh (100 km NW) doesn't shrink the city pins
       const focusList = activeDay === 0 ? list.filter(p => p.lat < 11.0) : list;
       const targets = focusList.length ? focusList : list;
-      const bounds = L.latLngBounds(targets.map(p => [p.lat, p.lng]));
-      map.fitBounds(bounds, { padding: [55, 55], maxZoom: 16 });
+      const bounds = new google.maps.LatLngBounds();
+      targets.forEach(p => bounds.extend({ lat: p.lat, lng: p.lng }));
+      map.fitBounds(bounds, { top: 55, right: 50, bottom: 95, left: 50 });
+      google.maps.event.addListenerOnce(map, 'idle', () => {
+        if ((map.getZoom() || 13) > 16) map.setZoom(16);
+      });
     }
 
-    // Re-evaluate auto-labels when crossing zoom threshold 15
-    let lastAutoLabelState = false;
-    map.on('zoomend', () => {
-      const nowState = map.getZoom() >= 15;
-      if (nowState !== lastAutoLabelState && activeDay === 0 && !showAllLabels) {
-        lastAutoLabelState = nowState;
-        renderMapMarkersAndRoutes();
-      }
-    });
-
-    document.getElementById('tileOsm').onclick = () => setTileStyle('osm');
-    document.getElementById('tileHot').onclick = () => setTileStyle('hot');
-    document.getElementById('tileEsri').onclick = () => setTileStyle('esri');
+    document.getElementById('mapRoad').onclick = () => setMapType('roadmap');
+    document.getElementById('mapHybrid').onclick = () => setMapType('hybrid');
+    document.getElementById('mapTerrain').onclick = () => setMapType('terrain');
     document.getElementById('toggleLabels').onclick = () => {
       showAllLabels = !showAllLabels;
       renderControls();
@@ -949,9 +959,81 @@
       renderList();
     }
 
-    renderAll();
-    fitToActive();
-    selectPlace('home', false, false);
+    // Initialize Google Maps once SDK callback fires
+    window.initHcmcMap = function () {
+      HcmcMarkerOverlay = class extends google.maps.OverlayView {
+        constructor({ position, html, zIndex, showLabel, onClick }) {
+          super();
+          this.position = position;
+          this.html = html;
+          this.zIndex = zIndex;
+          this.showLabel = showLabel;
+          this.onClick = onClick;
+          this.div = null;
+        }
+        onAdd() {
+          const div = document.createElement('div');
+          div.className = `hcmc-overlay${this.showLabel ? ' show-label' : ''}`;
+          div.style.zIndex = String(this.zIndex);
+          div.innerHTML = this.html;
+          if (google.maps.OverlayView.preventMapHitsFrom) {
+            google.maps.OverlayView.preventMapHitsFrom(div);
+          }
+          div.addEventListener('click', (e) => {
+            e.stopPropagation();
+            this.onClick();
+          });
+          this.div = div;
+          this.getPanes().overlayMouseTarget.appendChild(div);
+        }
+        draw() {
+          if (!this.div) return;
+          const projection = this.getProjection();
+          if (!projection) return;
+          const pt = projection.fromLatLngToDivPixel(this.position);
+          if (!pt) return;
+          this.div.style.left = `${Math.round(pt.x)}px`;
+          this.div.style.top = `${Math.round(pt.y)}px`;
+        }
+        onRemove() {
+          if (this.div && this.div.parentNode) {
+            this.div.parentNode.removeChild(this.div);
+          }
+          this.div = null;
+        }
+      };
+
+      map = new google.maps.Map(document.getElementById('map'), {
+        center: { lat: 10.775, lng: 106.698 },
+        zoom: 13,
+        mapTypeId: activeMapType,
+        mapTypeControl: false,
+        streetViewControl: true,
+        fullscreenControl: true,
+        zoomControl: true,
+        gestureHandling: 'greedy'
+      });
+
+      map.addListener('zoom_changed', () => {
+        const nowState = (map.getZoom() || 13) >= 15;
+        if (nowState !== lastAutoLabelState && activeDay === 0 && !showAllLabels) {
+          lastAutoLabelState = nowState;
+          renderMapMarkersAndRoutes();
+        }
+      });
+
+      renderAll();
+      fitToActive();
+      selectPlace('home', false, false);
+    };
+
+    // Render controls & itinerary list immediately while Google Maps loads
+    renderControls();
+    renderList();
+  </script>
+  <script async defer
+    src="https://maps.googleapis.com/maps/api/js?key=__GOOGLE_MAP_API__&language=zh-TW&region=VN&callback=initHcmcMap&loading=async"
+    onerror="handleMapLoadError()">
   </script>
 </body>
 </html>

@@ -1,0 +1,57 @@
+name: Deploy HCMC Trip Map to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Inject Google Maps API Key from Repository Secret
+        env:
+          GOOGLE_MAP_API: ${{ secrets.GOOGLE_MAP_API }}
+        run: |
+          if [ -z "$GOOGLE_MAP_API" ]; then
+            echo "Error: Repository secret GOOGLE_MAP_API is not set." >&2
+            exit 1
+          fi
+          mkdir -p dist
+          node -e '
+            const fs = require("fs");
+            const key = process.env.GOOGLE_MAP_API.trim();
+            const html = fs.readFileSync("index.html", "utf8");
+            if (!html.includes("__GOOGLE_MAP_API__")) {
+              throw new Error("Placeholder __GOOGLE_MAP_API__ not found in index.html");
+            }
+            fs.writeFileSync("dist/index.html", html.replaceAll("__GOOGLE_MAP_API__", key));
+            console.log("Successfully generated dist/index.html");
+          '
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
