@@ -163,9 +163,9 @@
         <div class="px-3.5 py-2.5 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs">
           <span class="text-[var(--muted-foreground)]">OpenStreetMap 真實街道・滾輪/雙指縮放・點地標看導航</span>
           <div class="flex flex-wrap items-center gap-1 shrink-0">
+            <button id="tileEsri" class="px-2 py-1 rounded border text-xs transition-colors">Esri 街道</button>
             <button id="tileOsm" class="px-2 py-1 rounded border text-xs transition-colors">OSM 標準</button>
             <button id="tileHot" class="px-2 py-1 rounded border text-xs transition-colors">清爽街道</button>
-            <button id="tileEsri" class="px-2 py-1 rounded border text-xs transition-colors">Esri 街道</button>
             <button id="toggleLabels" class="px-2 py-1 rounded border text-xs transition-colors" title="切換顯示所有店名">顯示店名</button>
             <button id="resetView" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)]">重置視角</button>
           </div>
@@ -658,13 +658,13 @@
     let activeCat = 'all';
     let selectedId = 'home';
     let showAllLabels = false;
-    let activeTile = 'osm';
+    let activeTile = 'esri';
 
     function shortLabel(name) {
       return name.length > 14 ? name.slice(0, 13) + '…' : name;
     }
 
-    // Initialize Leaflet Map with OpenStreetMap
+    // Initialize Leaflet Map with OpenStreetMap / Esri tiles
     const map = L.map('map', {
       center: [10.775, 106.698],
       zoom: 13,
@@ -686,7 +686,7 @@
         attribution: 'Tiles &copy; Esri'
       })
     };
-    tileLayers.osm.addTo(map);
+    tileLayers.esri.addTo(map);
 
     const routeGroup = L.layerGroup().addTo(map);
     const markersGroup = L.layerGroup().addTo(map);
