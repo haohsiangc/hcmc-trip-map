@@ -181,7 +181,7 @@
           </div>
         </div>
 
-        <div class="relative w-full h-[440px] sm:h-[520px] bg-[var(--content)]">
+        <div class="relative w-full h-[460px] sm:h-[520px] bg-[var(--content)]">
           <div id="map" class="w-full h-full z-0"></div>
           <div id="mapError" class="hidden absolute inset-0 z-[1100] flex items-center justify-center p-6 bg-[var(--card)]/95 text-center">
             <div class="max-w-sm space-y-2">
@@ -192,26 +192,23 @@
               </a>
             </div>
           </div>
+        </div>
 
-          <!-- Floating Selected Place Preview Bar -->
-          <div id="floatingCard" class="hidden absolute bottom-3 left-3 right-3 z-[1000] bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 shadow-xl">
-            <div class="flex items-start justify-between gap-3">
-              <div class="min-w-0 space-y-1">
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <span id="fcBadge" class="text-xs px-2 py-0.5 rounded-full font-semibold"></span>
-                  <span id="fcDay" class="text-xs text-[var(--muted-foreground)] font-medium"></span>
-                  <span id="fcBooking" class="hidden text-xs px-2 py-0.5 rounded-full font-semibold" style="background:rgba(239,68,68,0.14);color:#ef4444;">建議預約</span>
-                </div>
-                <h3 id="fcTitle" class="font-bold text-sm truncate"></h3>
-                <p id="fcNote" class="text-xs text-[var(--muted-foreground)] leading-relaxed"></p>
-                <p id="fcMeta" class="text-xs text-[var(--muted-foreground)]"></p>
+        <!-- Compact Selected Place Bar (below map so it never covers the map) -->
+        <div id="floatingCard" class="hidden border-t border-[var(--border)] bg-[var(--card)] px-3 py-2.5">
+          <div class="flex items-center justify-between gap-2.5">
+            <div class="min-w-0 flex-1 space-y-0.5">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span id="fcBadge" class="shrink-0 text-[11px] px-2 py-0.5 rounded-full font-semibold"></span>
+                <span id="fcDay" class="text-xs text-[var(--muted-foreground)] font-medium truncate"></span>
               </div>
-              <div class="flex flex-col items-end gap-1.5 shrink-0">
-                <button id="fcClose" class="text-xs px-2 py-0.5 rounded hover:bg-[var(--secondary)] text-[var(--muted-foreground)]">✕</button>
-                <a id="fcMapLink" href="#" target="_blank" rel="noopener" class="text-xs px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-medium whitespace-nowrap hover:opacity-90">
-                  Google Maps ↗
-                </a>
-              </div>
+              <h3 id="fcTitle" class="font-bold text-sm truncate"></h3>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <a id="fcMapLink" href="#" target="_blank" rel="noopener" class="text-xs px-2.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-medium whitespace-nowrap hover:opacity-90">
+                Google Maps ↗
+              </a>
+              <button id="fcClose" class="text-xs px-1.5 py-1 rounded hover:bg-[var(--secondary)] text-[var(--muted-foreground)]" aria-label="關閉">✕</button>
             </div>
           </div>
         </div>
@@ -899,11 +896,8 @@
       badge.style.background = st.bg;
       badge.style.color = st.color;
 
-      document.getElementById('fcDay').textContent = p.cat === 'home' ? '住宿基地・第五郡' : `Day ${p.day}・${p.time}・${p.district}`;
-      document.getElementById('fcBooking').classList.toggle('hidden', !p.booking);
+      document.getElementById('fcDay').textContent = p.cat === 'home' ? p.time : `Day ${p.day}・${p.time}`;
       document.getElementById('fcTitle').textContent = p.name;
-      document.getElementById('fcNote').textContent = p.note;
-      document.getElementById('fcMeta').textContent = `營業時間 / 資訊：${p.hours}`;
       document.getElementById('fcMapLink').href = p.url;
 
       if (panMap && map) {
@@ -931,7 +925,7 @@
       const targets = focusList.length ? focusList : list;
       const bounds = new google.maps.LatLngBounds();
       targets.forEach(p => bounds.extend({ lat: p.lat, lng: p.lng }));
-      map.fitBounds(bounds, { top: 55, right: 50, bottom: 95, left: 50 });
+      map.fitBounds(bounds, { top: 55, right: 50, bottom: 55, left: 50 });
       google.maps.event.addListenerOnce(map, 'idle', () => {
         if ((map.getZoom() || 13) > 16) map.setZoom(16);
       });
