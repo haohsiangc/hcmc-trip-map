@@ -229,8 +229,8 @@
   <script>
     const DAY_META = [
       { id: 0, label: '全部 6 天', short: '全部', theme: '44 個精選據點（市區 40 站＋D3 古芝地道＋D4 西寧黑婆山＆高台教，點各天看每日動線）' },
-      { id: 1, label: 'Day 1 (12/3 四)', short: 'D1 抵達×日本街', theme: '10:25 抵胡志明 → 錦麗河粉 → 換匯＆咖啡老宅 → 中央郵局 → Bếp Mẹ Ỉn 晚餐 → Miu Miu 按摩 → 日本街夜遊小酌' },
-      { id: 2, label: 'Day 2 (12/4 五)', short: 'D2 第三郡×海鮮街', theme: '88年炭火咖啡＆石鍋河粉 → Every Half → IG 4.9★ Đào Liễu → 粉紅教堂 → 黑暗按摩 → 第四郡炒螺' },
+      { id: 1, label: 'Day 1 (12/3 四)', short: 'D1 抵達×日本街', theme: '10:25 抵胡志明 → 錦麗河粉 → 換匯＆咖啡老宅 → 中央郵局 → Bếp Mẹ Ỉn 晚餐 → Noir 黑暗按摩 → 日本街夜遊小酌' },
+      { id: 2, label: 'Day 2 (12/4 五)', short: 'D2 第三郡×海鮮街', theme: '88年炭火咖啡＆石鍋河粉 → Every Half → IG 4.9★ Đào Liễu → 粉紅教堂 → Miu Miu 按摩 → 第四郡炒螺' },
       { id: 3, label: 'Day 3 (12/5 六)', short: 'D3 古芝地道×草田', theme: '上午古芝地道半日遊（07:30–13:30）→ 下午回草田：Madame Lam 晚午餐 → STRESSMAMA → 咖啡＆花園 Spa → Pizza 4P\'s' },
       { id: 4, label: 'Day 4 (12/6 日)', short: 'D4 黑婆山×高台教', theme: '西寧一日包車/跟團：12:00 高台教總教廷午間大典 → 西寧嫩牛肉 → 黑婆山 986m 纜車 → 返市區吃米其林一星 Anan' },
       { id: 5, label: 'Day 5 (12/7 一)', short: 'D5 堤岸×採買宵夜', theme: '東源雞飯＆天后宮 → 雞絲油飯＆蛋咖啡＆Marou → Hum Spa → 順路買 Huynh Hoa 法包 → 炒螺＆超市＆碎米飯' },
@@ -324,14 +324,14 @@
         url: gmap('Bep Me In 136/9 Le Thanh Ton District 1 Ho Chi Minh City')
       },
       {
-        id: 'd1-8', day: 1, order: 8, cat: 'spa', district: '第一郡 Q1・日本街',
-        name: 'Miu Miu Spa 1',
-        lat: 10.7810, lng: 106.7055,
-        time: '19:00 飯後鬆一下（90分）',
-        hours: '09:30–23:00（週二公休）｜4.6★',
+        id: 'd1-8', day: 1, order: 8, cat: 'spa', district: '第一郡 Q1',
+        name: 'Noir. Spa in the Dark（黑暗按摩）',
+        lat: 10.7866, lng: 106.6945,
+        time: '19:00 必體驗黑暗按摩（90分）',
+        hours: '10:00–21:00｜4.6★',
         booking: true,
-        note: '胡志明長紅口碑王，店就開在日本街核心區！可填表精準指定力道與加強部位，按完附薑茶與冰淇淋，出門轉彎就是日本街燈籠巷，務必提前預約。',
-        url: gmap('Miu Miu Spa 1 4 Chu Manh Trinh District 1 Ho Chi Minh City')
+        note: '無光環境由專業視障按摩師施作，關閉視覺後觸覺極致放大，手技與力道評價極高，非常難忘！營業至 21:00，建議預約 18:45–19:00 場次（按完約 20:30，搭 Grab 5 分鐘直奔日本街）。',
+        url: gmap('Noir. Spa 178B Hai Ba Trung District 1 Ho Chi Minh City')
       },
       {
         id: 'd1-9', day: 1, order: 9, cat: 'sight', district: '第一郡 Q1・日本街',
@@ -339,7 +339,7 @@
         lat: 10.7798, lng: 106.7051,
         time: '20:45 夜遊燈籠巷＆居酒屋小酌',
         hours: '夜晚點燈 18:00–24:00 最有氛圍',
-        note: '從 Miu Miu Spa 步行 1–2 分鐘直達！夜晚燈籠高掛超像東京橫丁，很適合慢慢鑽 15A／15B 巷＆Thái Văn Lung 找間炭火燒鳥、拉麵（如 Ramen Danbo、Mutahiro）或巷弄隱藏酒吧小酌續攤，結束直接搭 Grab 回住宿！',
+        note: '從 Noir. Spa 沿 Hai Bà Trưng 搭 Grab 約 5 分鐘直達！夜晚燈籠高掛超像東京橫丁，很適合慢慢鑽 15A／15B 巷＆Thái Văn Lung 找間炭火燒鳥、拉麵（如 Ramen Danbo、Mutahiro）或巷弄隱藏酒吧小酌續攤，結束直接搭 Grab 回住宿！',
         url: gmap('Japan Town 15B Le Thanh Ton District 1 Ho Chi Minh City')
       },
 
@@ -408,14 +408,14 @@
         url: gmap('96B Cafe & Roastery 96B Phan Ngu Da Kao District 1 Ho Chi Minh City')
       },
       {
-        id: 'd2-8', day: 2, order: 8, cat: 'spa', district: '第一郡 Q1',
-        name: 'Noir. Spa in the Dark（黑暗按摩）',
-        lat: 10.7866, lng: 106.6945,
-        time: '16:30 必體驗按摩',
-        hours: '10:00–21:00｜4.6★',
+        id: 'd2-8', day: 2, order: 8, cat: 'spa', district: '第一郡 Q1・日本街',
+        name: 'Miu Miu Spa 1',
+        lat: 10.7810, lng: 106.7055,
+        time: '16:30 必體驗口碑按摩（90分）',
+        hours: '09:30–23:00（週二公休）｜4.6★',
         booking: true,
-        note: '就在 96B 旁！無光環境由專業視障按摩師施作，關閉視覺後觸覺極致放大，手技與力道評價極高，非常難忘。',
-        url: gmap('Noir. Spa 178B Hai Ba Trung District 1 Ho Chi Minh City')
+        note: '胡志明長紅口碑王！從 96B Cafe 搭 Grab 約 6 分鐘即達，可填表精準指定力道與加強部位，熱石、指壓、精油都很穩，按完附薑茶與冰淇淋，接著往南去第四郡吃炒螺超順路，務必提前預約。',
+        url: gmap('Miu Miu Spa 1 4 Chu Manh Trinh District 1 Ho Chi Minh City')
       },
       {
         id: 'd2-9', day: 2, order: 9, cat: 'food', district: '第四郡 Q4',
