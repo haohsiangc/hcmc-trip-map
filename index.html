@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>胡志明市 6 天美食・咖啡・按摩互動地圖 (12/3–12/8)</title>
-  <meta name="description" content="42 個胡志明市與西寧黑婆山精選美食、咖啡、潮牌選物與按摩 Google Maps 互動地圖，含每日順路動線與一鍵導航。" />
+  <meta name="description" content="43 個胡志明市與西寧黑婆山精選美食、咖啡、潮牌選物與按摩 Google Maps 互動地圖，含每日順路動線與一鍵導航。" />
   <meta property="og:title" content="胡志明市 6 天美食・咖啡・按摩互動地圖 (12/3–12/8)" />
-  <meta property="og:description" content="42 個胡志明市與西寧精選美食、咖啡、潮牌與按摩據點，套用 Google Maps 原生繁中底圖，支援分天檢視動線與街景預覽。" />
+  <meta property="og:description" content="43 個胡志明市與西寧精選美食、咖啡、潮牌與按摩據點，套用 Google Maps 原生繁中底圖，支援分天檢視動線與街景預覽。" />
   <meta property="og:type" content="website" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
@@ -228,9 +228,9 @@
 
   <script>
     const DAY_META = [
-      { id: 0, label: '全部 6 天', short: '全部', theme: '42 個精選據點（市區 38 站＋D3 古芝地道＋D4 西寧黑婆山＆高台教，已標註所有確認預約）' },
-      { id: 1, label: 'Day 1 (12/3 四)', short: 'D1 抵達×付訂金', theme: '皓翔先抵逛市區＋幫付 Miu Miu 訂金 → Bếp Mẹ Ỉn 晚餐 → 137 按摩 → 日本街（友人 21:25 抵達胡志明入住）' },
-      { id: 2, label: 'Day 2 (12/4 五)', short: 'D2 咖啡×15:00 Miu Miu', theme: '市區散步＆咖啡廳：Cheo Leo → Phở Việt Nam → Đào Liễu → 粉紅教堂 → 96B → ✅ 15:00 Miu Miu 按摩（5人）' },
+      { id: 0, label: '全部 6 天', short: '全部', theme: '43 個精選據點（市區 39 站＋D3 古芝地道＋D4 西寧黑婆山＆高台教，已標註所有確認預約）' },
+      { id: 1, label: 'Day 1 (12/3 四)', short: 'D1 抵達×日本街', theme: '皓翔先抵逛市區 → 17:15 Miu Miu 付訂金後全程步行留日本街：IPPUDO 拉麵 → Golden Lotus 按摩 → 燈籠巷（友人 21:25 抵）' },
+      { id: 2, label: 'Day 2 (12/4 五)', short: 'D2 咖啡×Miu Miu', theme: '市區散步＆咖啡：Cheo Leo → Phở Việt Nam → Đào Liễu → 粉紅教堂 → 96B → ✅ 15:00 Miu Miu（5人）→ Bếp Mẹ Ỉn 晚餐' },
       { id: 3, label: 'Day 3 (12/5 六)', short: 'D3 古芝×4P\'s×洗頭', theme: '07:30–14:00 古芝地道 → 14:05 午餐（Propaganda／Quán Bụi 二選一）→ 逛潮牌 → ✅ 17:45 Pizza 4P\'s → ✅ 20:00 Win Barbershop' },
       { id: 4, label: 'Day 4 (12/6 日)', short: 'D4 黑婆山×高台教', theme: '西寧一日遊：12:00 高台教總教廷午間大典 → 西寧嫩牛肉 → 黑婆山 986m 纜車 → 返市區吃 Anan Saigon' },
       { id: 5, label: 'Day 5 (12/7 一)', short: 'D5 統一宮×濱城逛街', theme: '市區自由活動：堤岸早午餐 → 統一宮 → 濱城市場＆逛街 → 蛋咖啡＆Marou → FOREST SPA → 法包＆超市＆碎米飯' },
@@ -312,34 +312,34 @@
         time: '17:15 任務：支付 12/4 訂金',
         hours: '09:30–23:00（週二公休）',
         booking: true,
-        note: '✅ 任務提醒：皓翔先幫忙現場支付 12/4（五）15:00 五人按摩訂金！離中央郵局走路約 7 分鐘，付完直接搭 Grab 5 分鐘去吃晚餐。',
+        note: '✅ 任務提醒：皓翔先幫忙現場支付 12/4（五）15:00 五人按摩訂金！離中央郵局走路約 7 分鐘，付完免搭車直接全程留在日本街吃拉麵＆按摩！',
         url: gmap('Miu Miu Spa 1 4 Chu Manh Trinh District 1 Ho Chi Minh City')
       },
       {
-        id: 'd1-7', day: 1, order: 7, cat: 'food', district: '第一郡 Q1',
-        name: 'Bếp Mẹ Ỉn（濱城總店）',
-        lat: 10.7726, lng: 106.6976,
-        time: '17:45 提早吃晚餐（免排隊）',
-        hours: '10:30–22:30｜4.6★（1.3萬+評）',
-        note: '米其林必比登！提早吃剛好避開晚餐排隊尖峰，必點脆皮越式煎餅（Bánh Xèo）、椰子炒飯、香茅烤豬肉串。',
-        url: gmap('Bep Me In 136/9 Le Thanh Ton District 1 Ho Chi Minh City')
+        id: 'd1-7', day: 1, order: 7, cat: 'food', district: '第一郡 Q1・日本街',
+        name: 'Ramen IPPUDO Lê Thánh Tôn（一風堂日本街店）',
+        lat: 10.7798, lng: 106.7039,
+        time: '17:45 日本街晚餐（走 2 分即達）',
+        hours: '11:00–24:00｜4.9★（7,200+評）',
+        note: '從 Miu Miu 付完訂金走路只要 2 分鐘（17/5 Lê Thánh Tôn）！設有開放廚房吧檯位，1 人獨食吃拉麵超自在，吃完走 3 分鐘直接進 Golden Lotus 按摩！',
+        url: gmap('Ramen IPPUDO Le Thanh Ton 17/5 Le Thanh Ton District 1 Ho Chi Minh City')
       },
       {
-        id: 'd1-8', day: 1, order: 8, cat: 'spa', district: '第一郡 Q1・濱城',
-        name: 'Quynh Nhu 137 Foot Massage（濱城人氣老字號）',
-        lat: 10.7708, lng: 106.7000,
-        time: '19:15 腳底＆熱石按摩（走 5 分即達）',
-        hours: '10:00–23:30｜4.8★（1.6萬+評）',
-        note: '從 Bếp Mẹ Ỉn 吃飽走路只要 5 分鐘（147–149 Hàm Nghi）！胡志明超知名 18 年老字號，台灣旅客口碑超高，60/90 分鐘腳底反射＋頭肩頸＋熱石超解第一天搭機疲勞；營業到 23:30 完全不趕，按完搭 Grab 5 分鐘逛日本街或直接回飯店迎 21:25 抵達的朋友！',
-        url: gmap('Quynh Nhu 137 Foot Massage 147-149 Ham Nghi District 1 Ho Chi Minh City')
+        id: 'd1-8', day: 1, order: 8, cat: 'spa', district: '第一郡 Q1・日本街',
+        name: 'Golden Lotus Relax（日本街老牌按摩）',
+        lat: 10.7792, lng: 106.7047,
+        time: '19:00 日本街按摩（走 3 分即達）',
+        hours: '09:00–23:00｜4.5★（2,900+評）',
+        note: '就在日本街內（15 Thái Văn Lung），吃飽走 3 分鐘就到！西貢老字號口碑穩定、項目齊全（腳底／全身／熱石／芳療），營業至 23:00 時間超充裕，按完走出來直接逛燈籠巷！',
+        url: gmap('Golden Lotus Relax 15 Thai Van Lung District 1 Ho Chi Minh City')
       },
       {
         id: 'd1-9', day: 1, order: 9, cat: 'sight', district: '第一郡 Q1・日本街',
         name: '胡志明日本街（Japan Town・Lê Thánh Tôn 15A/15B 巷）',
         lat: 10.7798, lng: 106.7051,
-        time: '20:45 夜遊燈籠巷／回飯店迎友人',
+        time: '20:30 夜遊燈籠巷／回飯店迎友人',
         hours: '夜晚點燈 18:00–24:00 最有氛圍',
-        note: '夜晚燈籠高掛超像東京橫丁，可小逛 15A／15B 巷吃串燒拉麵或小酌；朋友 21:25 抵達胡志明機場，後續回 Kiều by KITA 會合休息！',
+        note: '按完走路 2 分鐘就是最美的 15A／15B 燈籠巷，夜晚氛圍超像東京橫丁，可小逛或小酌一杯；朋友 21:25 抵達胡志明機場，後續搭 Grab 回 Kiều by KITA 會合休息！',
         url: gmap('Japan Town 15B Le Thanh Ton District 1 Ho Chi Minh City')
       },
 
@@ -396,8 +396,17 @@
         time: '15:00 ✅ 已預約按摩（5人）',
         hours: '09:30–23:00（週二公休）｜4.6★',
         booking: true,
-        note: '✅ 已確認預約 15:00（5 人）！胡志明長紅口碑王，可填表精準指定力道與加強部位，按完附薑茶與冰淇淋；約 16:45 結束，傍晚自由逛日本街或覓食！',
+        note: '✅ 已確認預約 15:00（5 人）！胡志明長紅口碑王，可填表精準指定力道與加強部位，按完附薑茶與冰淇淋；約 16:45 結束，搭 Grab 6 分鐘去吃 Bếp Mẹ Ỉn 五人晚餐！',
         url: gmap('Miu Miu Spa 1 4 Chu Manh Trinh District 1 Ho Chi Minh City')
+      },
+      {
+        id: 'd2-7', day: 2, order: 7, cat: 'food', district: '第一郡 Q1',
+        name: 'Bếp Mẹ Ỉn（濱城總店・米其林必比登）',
+        lat: 10.7726, lng: 106.6976,
+        time: '17:30 五人晚餐（提早吃免排隊）',
+        hours: '10:30–22:30｜4.6★（1.3萬+評）',
+        note: '米其林必比登！Miu Miu 按完摩搭車 6 分鐘剛好 17:30 進場避開週五晚餐尖峰，5 個人最讚可以一次點滿脆皮越式煎餅（Bánh Xèo）、椰子炒飯、香茅烤豬肉串、空心菜炒牛肉！',
+        url: gmap('Bep Me In 136/9 Le Thanh Ton District 1 Ho Chi Minh City')
       },
 
       // Day 3 (12/5 Sat) - Cu Chi Tunnels (07:30-14:00) + Lunch (A/B) + Streetwear + Confirmed 17:45 Pizza 4P's + Confirmed 20:00 Win Barbershop
