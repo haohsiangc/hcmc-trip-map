@@ -130,11 +130,10 @@
       <div class="space-y-1 min-w-0">
         <div class="flex flex-wrap items-center gap-2">
           <h1 class="text-lg sm:text-xl font-bold tracking-tight">胡志明市 6 天吃貨・咖啡・按摩地圖</h1>
-          <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium">12/3（四）– 12/8（二）胡志明篇</span>
+          <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium">12/3（四）– 12/8（二）</span>
         </div>
         <p class="text-xs text-[var(--muted-foreground)]">
           住宿基地：<a href="https://maps.app.goo.gl/9gU68JZHn9pGNguWA" target="_blank" rel="noopener" class="text-[var(--link)] underline font-medium">Kiều by KITA（第五郡 927 Trần Hưng Đạo）</a>
-          ・12/3 友人 21:25 抵 ／ 12/8 12:00 前退房赴大叻（12/13 返胡志明・12/14 13:35 返台）
         </p>
       </div>
       <div class="flex flex-wrap items-center gap-2 text-xs">
@@ -234,7 +233,7 @@
       { id: 3, label: 'Day 3 (12/5 六)', short: 'D3 古芝×4P\'s×洗頭', theme: '07:30–14:00 古芝地道 → 14:05 午餐（Propaganda／Quán Bụi 二選一）→ 逛潮牌 → ✅ 17:45 Pizza 4P\'s → ✅ 20:00 Win Barbershop' },
       { id: 4, label: 'Day 4 (12/6 日)', short: 'D4 黑婆山×高台教', theme: '西寧一日遊：12:00 高台教總教廷午間大典 → 西寧嫩牛肉 → 黑婆山 986m 纜車 → 返市區吃 Anan Saigon' },
       { id: 5, label: 'Day 5 (12/7 一)', short: 'D5 統一宮×濱城逛街', theme: '市區自由活動：堤岸早午餐 → 統一宮 → 濱城市場＆逛街 → 蛋咖啡＆Marou → FOREST SPA → 法包＆超市＆碎米飯' },
-      { id: 6, label: 'Day 6 (12/8 二)', short: 'D6 退房赴大叻', theme: '越式鐵板牛 Bò Né → Tonkin 庭院蛋咖啡 → 12:00 前退房出發前往大叻（12/9–12/12 大叻慢遊）' }
+      { id: 6, label: 'Day 6 (12/8 二)', short: 'D6 返台', theme: '越式鐵板牛 Bò Né → Tonkin 庭院蛋咖啡 → 12:00 前退房前往機場返台' }
     ];
 
     const CAT_STYLE = {
@@ -647,12 +646,12 @@
         url: gmap('Com Tam De Tham 269 De Tham District 1 Ho Chi Minh City')
       },
 
-      // Day 6 (12/8 Tue) - Checkout before 12:00, head to Da Lat (12/9-12/12 Da Lat -> 12/13 HCMC -> 12/14 13:35 flight)
+      // Day 6 (12/8 Tue) - Checkout before 12:00 & return to Taiwan
       {
         id: 'd6-1', day: 6, order: 1, cat: 'food', district: '第一郡 Q1',
         name: 'Bò Né Bà Nũi（越式鐵板牛早餐）',
         lat: 10.7694, lng: 106.6979,
-        time: '09:00 出發前必吃鐵板牛早餐',
+        time: '09:00 返台前必吃鐵板牛早餐',
         hours: '07:20–22:00｜4.2★（2,000+評）',
         note: '✨ IG 爆紅早餐！滋滋作響的鐵板嫩牛肉＋太陽蛋＋肝醬火腿，配酥脆法國麵包沾醬超香（點招牌綜合 Bò Thập Cẩm 約 83,000 VND，只收現金）。',
         url: gmap('Bo Ne Ba Nui 94 Nguyen Thai Binh District 1 Ho Chi Minh City')
@@ -663,7 +662,7 @@
         lat: 10.7664, lng: 106.6939,
         time: '10:00 退房前最後一杯蛋咖啡',
         hours: '07:30–22:00｜4.9★（3,800+評）',
-        note: '從鐵板牛走路 5 分鐘即達！喝完搭車 5 分鐘回 Kiều by KITA 收行李，12:00 前退房出發前往大叻（12/9–12/12 大叻慢遊 → 12/13 返胡志明住一晚 → 12/14 13:35 起飛返台）！',
+        note: '從鐵板牛走路 5 分鐘即達！喝完搭車 5 分鐘回 Kiều by KITA 收行李，12:00 前退房前往機場返台！',
         url: gmap('Tonkin Garden Egg Coffee 135/50 Tran Hung Dao District 1 Ho Chi Minh City')
       }
     ];
