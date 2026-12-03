@@ -228,8 +228,8 @@
   <script>
     const DAY_META = [
       { id: 0, label: '全部 6 天', short: '全部', theme: '43 個精選據點（市區 39 站＋D3 古芝地道＋D4 西寧黑婆山＆高台教，已標註所有確認預約）' },
-      { id: 1, label: 'Day 1 (12/3 四)', short: 'D1 抵達×日本街', theme: '皓翔先抵逛市區 → 17:15 Miu Miu 付訂金後全程步行留日本街：IPPUDO 拉麵 → Golden Lotus 按摩 → 燈籠巷（友人 21:25 抵）' },
-      { id: 2, label: 'Day 2 (12/4 五)', short: 'D2 咖啡×Miu Miu', theme: '市區散步＆咖啡：Cheo Leo → Phở Việt Nam → Đào Liễu → 粉紅教堂 → 96B → ✅ 15:00 Miu Miu（5人）→ Bếp Mẹ Ỉn 晚餐' },
+      { id: 1, label: 'Day 1 (12/3 四)', short: 'D1 換匯×日本街', theme: '先去 Eximbank 59 換錢 → Phở Việt Nam 午餐 → 咖啡公寓＆郵局 → 17:15 Miu Miu 付訂金後全程留日本街：IPPUDO → Golden Lotus' },
+      { id: 2, label: 'Day 2 (12/4 五)', short: 'D2 錦麗×Miu Miu', theme: '第五郡→第三郡順路：Phở Lệ 錦麗河粉 → Cheo Leo → Đào Liễu → 粉紅教堂 → 96B → ✅ 15:00 Miu Miu（5人）→ Bếp Mẹ Ỉn 晚餐' },
       { id: 3, label: 'Day 3 (12/5 六)', short: 'D3 古芝×4P\'s×洗頭', theme: '07:30–14:00 古芝地道 → 14:05 午餐（Propaganda／Quán Bụi 二選一）→ 逛潮牌 → ✅ 17:45 Pizza 4P\'s → ✅ 20:00 Win Barbershop' },
       { id: 4, label: 'Day 4 (12/6 日)', short: 'D4 黑婆山×高台教', theme: '西寧一日遊：12:00 高台教總教廷午間大典 → 西寧嫩牛肉 → 黑婆山 986m 纜車 → 返市區吃 Anan Saigon' },
       { id: 5, label: 'Day 5 (12/7 一)', short: 'D5 統一宮×濱城逛街', theme: '市區自由活動：堤岸早午餐 → 統一宮 → 濱城市場＆逛街 → 蛋咖啡＆Marou → FOREST SPA → 法包＆超市＆碎米飯' },
@@ -260,22 +260,22 @@
 
       // Day 1 (12/3 Thu)
       {
-        id: 'd1-1', day: 1, order: 1, cat: 'food', district: '第五郡 Q5',
-        name: 'Phở Lệ 錦麗河粉（總店）',
-        lat: 10.7547, lng: 106.6736,
-        time: '12:30 午餐',
-        hours: '06:00–24:00｜現金為主',
-        note: '米其林必比登！離住宿步行約 8 分鐘，南越偏甜濃郁牛骨湯頭＋大盤生菜，必點綜合牛河粉（生牛＋牛腩＋牛筋＋牛丸）。',
-        url: gmap('Pho Le 413 Nguyen Trai District 5 Ho Chi Minh City')
+        id: 'd1-1', day: 1, order: 1, cat: 'sight', district: '第一郡 Q1',
+        name: 'Eximbank 59 合法換匯（同起街）',
+        lat: 10.7756, lng: 106.7034,
+        time: '13:00 第一站先換越盾',
+        hours: '07:00–22:00｜銀行授權合法代辦處',
+        note: '✨ IG 換錢必看：2026 年越南嚴抓無照銀樓（濱城 Hà Tâm 已停業），先來同起街 135 號 Eximbank 授權櫃檯換錢最安全！換完順口多拆些 10 萬、5 萬、2 萬小鈔。',
+        url: 'https://maps.app.goo.gl/keGcPiHbrsrNVDXL6'
       },
       {
-        id: 'd1-2', day: 1, order: 2, cat: 'sight', district: '第一郡 Q1',
-        name: 'Eximbank 59 合法換匯（同起街）',
-        lat: 10.7768, lng: 106.7034,
-        time: '14:00 先換越盾',
-        hours: '07:00–22:00｜銀行授權合法代辦處',
-        note: '✨ IG 換錢必看：2026 年越南嚴抓無照銀樓（濱城 Hà Tâm 已停業），改來同起街 135 號 Eximbank 授權櫃檯換錢最安全！換完走 3 分鐘就到咖啡公寓。',
-        url: gmap('Quay Thu doi Ngoai te Eximbank 59 135 Dong Khoi District 1 Ho Chi Minh City')
+        id: 'd1-2', day: 1, order: 2, cat: 'food', district: '第一郡 Q1',
+        name: 'Phở Việt Nam（濱城店・石鍋河粉）',
+        lat: 10.7717, lng: 106.6956,
+        time: '13:30 換完錢直接吃午餐',
+        hours: '06:00–03:00｜4.5★ 米其林必比登',
+        note: '✨ IG 踩點清單＋米其林必比登！離 Eximbank 59 搭 Grab 4 分鐘（或走 10 分），不用折返第五郡！招牌是手工現拉河粉＋滾燙石鍋河粉（Phở Thố Đá），吃完順遊咖啡公寓！',
+        url: gmap('Pho Viet Nam 14 Pham Hong Thai District 1 Ho Chi Minh City')
       },
       {
         id: 'd1-3', day: 1, order: 3, cat: 'sight', district: '第一郡 Q1',
@@ -344,22 +344,22 @@
 
       // Day 2 (12/4 Fri) - City Walk, Cafes & Confirmed 15:00 Miu Miu Spa (5 pax)
       {
-        id: 'd2-1', day: 2, order: 1, cat: 'cafe', district: '第三郡 Q3',
-        name: 'Cheo Leo Cafe（88 年炭火絲襪咖啡）',
-        lat: 10.7706, lng: 106.6788,
-        time: '08:30 老派西貢晨咖',
-        hours: '06:00–18:00（週一公休）｜4.4★',
-        note: '1938 年開業至今、離住宿僅 7 分鐘！巷弄內用陶壺與炭火慢煮布袋濾網咖啡，必喝招牌冰咖啡或 Bạc Xỉu（煉乳奶咖）。',
-        url: gmap('Cheo Leo Cafe 109/36 Nguyen Thien Thuat District 3 Ho Chi Minh City')
+        id: 'd2-1', day: 2, order: 1, cat: 'food', district: '第五郡 Q5',
+        name: 'Phở Lệ 錦麗河粉（總店）',
+        lat: 10.7547, lng: 106.6736,
+        time: '08:30 早餐（離住宿走 8 分）',
+        hours: '06:00–24:00｜現金為主',
+        note: '米其林必比登！5 人從 Kiều by KITA 散步 8 分鐘一起吃超順路，南越偏甜濃郁牛骨湯頭＋大盤生菜，必點綜合牛河粉（生牛＋牛腩＋牛筋＋牛丸）。',
+        url: gmap('Pho Le 413 Nguyen Trai District 5 Ho Chi Minh City')
       },
       {
-        id: 'd2-2', day: 2, order: 2, cat: 'food', district: '第一郡 Q1',
-        name: 'Phở Việt Nam（濱城店）',
-        lat: 10.7717, lng: 106.6956,
-        time: '09:30 早餐',
-        hours: '06:00–03:00｜4.5★',
-        note: '✨ IG 踩點清單＋米其林必比登！招牌是手工現拉河粉＋滾燙石鍋河粉（Phở Thố Đá），自己把生牛肉涮進滾湯裡超鮮甜。',
-        url: gmap('Pho Viet Nam 14 Pham Hong Thai District 1 Ho Chi Minh City')
+        id: 'd2-2', day: 2, order: 2, cat: 'cafe', district: '第三郡 Q3',
+        name: 'Cheo Leo Cafe（88 年炭火絲襪咖啡）',
+        lat: 10.7706, lng: 106.6788,
+        time: '09:45 老派西貢晨咖',
+        hours: '06:00–18:00（週一公休）｜4.4★',
+        note: '從錦麗河粉往北搭 Grab 只要 7 分鐘！1938 年開業至今，巷弄內用陶壺與炭火慢煮布袋濾網咖啡，必喝招牌冰咖啡或 Bạc Xỉu（煉乳奶咖）。',
+        url: gmap('Cheo Leo Cafe 109/36 Nguyen Thien Thuat District 3 Ho Chi Minh City')
       },
       {
         id: 'd2-3', day: 2, order: 3, cat: 'food', district: '第三郡 Q3',
